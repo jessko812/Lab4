@@ -1,0 +1,531 @@
+\hypertarget{classrouteCipher}{}\doxysection{Класс route\+Cipher}
+\label{classrouteCipher}\index{routeCipher@{routeCipher}}
+
+
+Класс для шифрования методом маршрутной перестановки  
+
+
+
+
+{\ttfamily \#include $<$route\+Cipher/route\+Cipher.\+h$>$}
+
+\doxysubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classrouteCipher_ac0d686aa3a9f9ca950809b79741e7d2b}{route\+Cipher}} ()=delete
+\begin{DoxyCompactList}\small\item\em Удаленный конструктор по умолчанию \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classrouteCipher_a2f562591a04f0e797803f198eb5970bc}{route\+Cipher}} (int k)
+\begin{DoxyCompactList}\small\item\em Конструктор класса \mbox{\hyperlink{classrouteCipher}{route\+Cipher}}. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}} (const std\+::string \&open\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Шифрует открытый текст \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}} (const std\+::string \&cipher\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Дешифрует шифротекст \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classrouteCipher_a76d2b0ff2d2549764e074aa64a5eac00}{get\+Valid\+Key}} (int k)
+\begin{DoxyCompactList}\small\item\em Проверяет корректность ключа \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classrouteCipher_a5e8d35a1cf21b8c882bcecbdf5fe8d63}{get\+Valid\+Open\+Text}} (const std\+::string \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет корректность открытого текста \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classrouteCipher_ac84bc97d5484b3ce13910081e34b613b}{get\+Valid\+Cipher\+Text}} (const std\+::string \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет корректность шифротекста \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}
+\begin{DoxyCompactList}\small\item\em Ключ шифрования (количество столбцов в таблице) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для шифрования методом маршрутной перестановки 
+
+Реализует шифрование методом маршрутной перестановки (Route Cipher). Текст записывается в таблицу по строкам, а считывается по столбцам в обратном порядке согласно ключу. 
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8h_source}{route\+Cipher.\+h}} строка \mbox{\hyperlink{routeCipher_8h_source_l00029}{29}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\mbox{\Hypertarget{classrouteCipher_ac0d686aa3a9f9ca950809b79741e7d2b}\label{classrouteCipher_ac0d686aa3a9f9ca950809b79741e7d2b}} 
+\index{routeCipher@{routeCipher}!routeCipher@{routeCipher}}
+\index{routeCipher@{routeCipher}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{routeCipher()}{routeCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily route\+Cipher\+::route\+Cipher (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Удаленный конструктор по умолчанию 
+
+\mbox{\Hypertarget{classrouteCipher_a2f562591a04f0e797803f198eb5970bc}\label{classrouteCipher_a2f562591a04f0e797803f198eb5970bc}} 
+\index{routeCipher@{routeCipher}!routeCipher@{routeCipher}}
+\index{routeCipher@{routeCipher}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{routeCipher()}{routeCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily route\+Cipher\+::route\+Cipher (\begin{DoxyParamCaption}\item[{int}]{k }\end{DoxyParamCaption})}
+
+
+
+Конструктор класса \mbox{\hyperlink{classrouteCipher}{route\+Cipher}}. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em k} & Ключ шифрования (положительное целое число) \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em k} & Ключ шифрования \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ некорректен \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8cpp_source}{route\+Cipher.\+cpp}} строка \mbox{\hyperlink{routeCipher_8cpp_source_l00077}{77}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00078 \{}
+\DoxyCodeLine{00079     \mbox{\hyperlink{classrouteCipher_a76d2b0ff2d2549764e074aa64a5eac00}{getValidKey}}(k);}
+\DoxyCodeLine{00080     \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}} = k;}
+\DoxyCodeLine{00081 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00015}{get\+Valid\+Key()}} и \mbox{\hyperlink{routeCipher_8h_source_l00032}{key}}.
+
+
+
+\doxysubsection{Методы}
+\mbox{\Hypertarget{classrouteCipher_a605f271c151bd94a183a1857abc2749b}\label{classrouteCipher_a605f271c151bd94a183a1857abc2749b}} 
+\index{routeCipher@{routeCipher}!decrypt@{decrypt}}
+\index{decrypt@{decrypt}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{decrypt()}{decrypt()}}
+{\footnotesize\ttfamily std\+::string route\+Cipher\+::decrypt (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{cipher\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Дешифрует шифротекст 
+
+Дешифрует шифротекст методом маршрутной перестановки
+
+
+\begin{DoxyParams}{Аргументы}
+{\em cipher\+\_\+text} & Шифротекст для дешифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em cipher\+\_\+text} & Шифротекст для дешифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованный текст
+\end{DoxyReturn}
+
+\begin{DoxyEnumerate}
+\item Текст приводится к верхнему регистру
+\item Текст записывается в таблицу по столбцам справа налево
+\item Дешифрование происходит путем считывания таблицы по строкам 
+\end{DoxyEnumerate}
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8cpp_source}{route\+Cipher.\+cpp}} строка \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{161}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00162 \{}
+\DoxyCodeLine{00163     \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{00164         std::string text = \mbox{\hyperlink{classrouteCipher_ac84bc97d5484b3ce13910081e34b613b}{getValidCipherText}}(cipher\_text);}
+\DoxyCodeLine{00165         std::transform(text.begin(), text.end(), text.begin(), ::toupper);}
+\DoxyCodeLine{00166 }
+\DoxyCodeLine{00167         \textcolor{keywordflow}{if}(text.empty()) \{}
+\DoxyCodeLine{00168             \textcolor{keywordflow}{return} \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00169         \}}
+\DoxyCodeLine{00170 }
+\DoxyCodeLine{00171         \textcolor{keywordtype}{size\_t} text\_length = text.length();}
+\DoxyCodeLine{00172         \textcolor{keywordtype}{size\_t} key\_size = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(\mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}});}
+\DoxyCodeLine{00173         \textcolor{keywordtype}{size\_t} rows = (text\_length + key\_size -\/ 1) / key\_size;}
+\DoxyCodeLine{00174 }
+\DoxyCodeLine{00175         std::vector<std::vector<char>> table(rows, std::vector<char>(\mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}, \textcolor{charliteral}{' '}));}
+\DoxyCodeLine{00176 }
+\DoxyCodeLine{00177         \textcolor{keywordtype}{size\_t} index = 0;}
+\DoxyCodeLine{00178         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j = \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}} -\/ 1; j >= 0; j-\/-\/) \{}
+\DoxyCodeLine{00179             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rows; i++) \{}
+\DoxyCodeLine{00180                 \textcolor{keywordtype}{size\_t} pos = i * \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}} + j;}
+\DoxyCodeLine{00181                 \textcolor{keywordflow}{if} (pos < text\_length \&\& index < text\_length) \{}
+\DoxyCodeLine{00182                     table[i][j] = text[index++];}
+\DoxyCodeLine{00183                 \}}
+\DoxyCodeLine{00184             \}}
+\DoxyCodeLine{00185         \}}
+\DoxyCodeLine{00186 }
+\DoxyCodeLine{00187         std::cout << \textcolor{stringliteral}{"{}Decryption table:"{}} << std::endl;}
+\DoxyCodeLine{00188         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rows; i++) \{}
+\DoxyCodeLine{00189             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j = 0; j < \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}; j++) \{}
+\DoxyCodeLine{00190                 std::cout << table[i][j] << \textcolor{stringliteral}{"{} "{}};}
+\DoxyCodeLine{00191             \}}
+\DoxyCodeLine{00192             std::cout << std::endl;}
+\DoxyCodeLine{00193         \}}
+\DoxyCodeLine{00194 }
+\DoxyCodeLine{00195         std::string result;}
+\DoxyCodeLine{00196         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rows; i++) \{}
+\DoxyCodeLine{00197             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j = 0; j < \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}; j++) \{}
+\DoxyCodeLine{00198                 \textcolor{keywordflow}{if}(table[i][j] != \textcolor{charliteral}{' '}) \{}
+\DoxyCodeLine{00199                     result += table[i][j];}
+\DoxyCodeLine{00200                 \}}
+\DoxyCodeLine{00201             \}}
+\DoxyCodeLine{00202         \}}
+\DoxyCodeLine{00203 }
+\DoxyCodeLine{00204         \textcolor{keywordflow}{return} result;}
+\DoxyCodeLine{00205         }
+\DoxyCodeLine{00206     \} \textcolor{keywordflow}{catch} (\textcolor{keyword}{const} \mbox{\hyperlink{classcipher__error}{cipher\_error}}\& e) \{}
+\DoxyCodeLine{00207         \textcolor{keywordflow}{throw};}
+\DoxyCodeLine{00208     \}}
+\DoxyCodeLine{00209 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00057}{get\+Valid\+Cipher\+Text()}} и \mbox{\hyperlink{routeCipher_8h_source_l00032}{key}}.
+
+
+
+Используется в \mbox{\hyperlink{routeCipher__test_8cpp_source_l00122}{SUITE()}}.
+
+\mbox{\Hypertarget{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}\label{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}} 
+\index{routeCipher@{routeCipher}!encrypt@{encrypt}}
+\index{encrypt@{encrypt}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{encrypt()}{encrypt()}}
+{\footnotesize\ttfamily std\+::string route\+Cipher\+::encrypt (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{open\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Шифрует открытый текст 
+
+Шифрует открытый текст методом маршрутной перестановки
+
+
+\begin{DoxyParams}{Аргументы}
+{\em open\+\_\+text} & Открытый текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em open\+\_\+text} & Открытый текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованный текст
+\end{DoxyReturn}
+
+\begin{DoxyEnumerate}
+\item Текст очищается от пробелов и приводится к верхнему регистру
+\item Текст записывается в таблицу размера rows×key по строкам
+\item Шифрование происходит путем считывания столбцов справа налево 
+\end{DoxyEnumerate}
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8cpp_source}{route\+Cipher.\+cpp}} строка \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{92}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00093 \{}
+\DoxyCodeLine{00094     \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{00095         std::string validText = \mbox{\hyperlink{classrouteCipher_a5e8d35a1cf21b8c882bcecbdf5fe8d63}{getValidOpenText}}(open\_text);}
+\DoxyCodeLine{00096         }
+\DoxyCodeLine{00097         \textcolor{keywordflow}{if}(validText.empty()) \{}
+\DoxyCodeLine{00098             \textcolor{keywordflow}{return} \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00099         \}}
+\DoxyCodeLine{00100 }
+\DoxyCodeLine{00101         std::string text\_no\_spaces;}
+\DoxyCodeLine{00102         }
+\DoxyCodeLine{00103         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{char} c : validText) \{}
+\DoxyCodeLine{00104             \textcolor{keywordflow}{if}(c != \textcolor{charliteral}{' '}) \{}
+\DoxyCodeLine{00105                 text\_no\_spaces += std::toupper(c);}
+\DoxyCodeLine{00106             \}}
+\DoxyCodeLine{00107         \}}
+\DoxyCodeLine{00108 }
+\DoxyCodeLine{00109         \textcolor{keywordflow}{if}(text\_no\_spaces.empty()) \{}
+\DoxyCodeLine{00110             \textcolor{keywordflow}{return} \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00111         \}}
+\DoxyCodeLine{00112 }
+\DoxyCodeLine{00113         \textcolor{keywordtype}{size\_t} text\_length = text\_no\_spaces.length();}
+\DoxyCodeLine{00114         \textcolor{keywordtype}{size\_t} key\_size = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(\mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}});}
+\DoxyCodeLine{00115         \textcolor{keywordtype}{size\_t} rows = (text\_length + key\_size -\/ 1) / key\_size;}
+\DoxyCodeLine{00116 }
+\DoxyCodeLine{00117         std::vector<std::vector<char>> table(rows, std::vector<char>(\mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}, \textcolor{charliteral}{' '}));}
+\DoxyCodeLine{00118 }
+\DoxyCodeLine{00119         \textcolor{keywordtype}{size\_t} index = 0;}
+\DoxyCodeLine{00120         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rows; i++) \{}
+\DoxyCodeLine{00121             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j = 0; j < \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}; j++) \{}
+\DoxyCodeLine{00122                 \textcolor{keywordflow}{if}(index < text\_length) \{}
+\DoxyCodeLine{00123                     table[i][j] = text\_no\_spaces[index++];}
+\DoxyCodeLine{00124                 \}}
+\DoxyCodeLine{00125             \}}
+\DoxyCodeLine{00126         \}}
+\DoxyCodeLine{00127 }
+\DoxyCodeLine{00128         std::cout << \textcolor{stringliteral}{"{}Encryption table:"{}} << std::endl;}
+\DoxyCodeLine{00129         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rows; i++) \{}
+\DoxyCodeLine{00130             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j = 0; j < \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}; j++) \{}
+\DoxyCodeLine{00131                 std::cout << table[i][j] << \textcolor{stringliteral}{"{} "{}};}
+\DoxyCodeLine{00132             \}}
+\DoxyCodeLine{00133             std::cout << std::endl;}
+\DoxyCodeLine{00134         \}}
+\DoxyCodeLine{00135 }
+\DoxyCodeLine{00136         std::string result;}
+\DoxyCodeLine{00137         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j = \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}} -\/ 1; j >= 0; j-\/-\/) \{}
+\DoxyCodeLine{00138             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rows; i++) \{}
+\DoxyCodeLine{00139                 \textcolor{keywordflow}{if}(table[i][j] != \textcolor{charliteral}{' '}) \{}
+\DoxyCodeLine{00140                     result += table[i][j];}
+\DoxyCodeLine{00141                 \}}
+\DoxyCodeLine{00142             \}}
+\DoxyCodeLine{00143         \}}
+\DoxyCodeLine{00144 }
+\DoxyCodeLine{00145         \textcolor{keywordflow}{return} result;}
+\DoxyCodeLine{00146         }
+\DoxyCodeLine{00147     \} \textcolor{keywordflow}{catch} (\textcolor{keyword}{const} \mbox{\hyperlink{classcipher__error}{cipher\_error}}\& e) \{}
+\DoxyCodeLine{00148         \textcolor{keywordflow}{throw};}
+\DoxyCodeLine{00149     \}}
+\DoxyCodeLine{00150 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00029}{get\+Valid\+Open\+Text()}} и \mbox{\hyperlink{routeCipher_8h_source_l00032}{key}}.
+
+
+
+Используется в \mbox{\hyperlink{routeCipher__test_8cpp_source_l00122}{SUITE()}}.
+
+\mbox{\Hypertarget{classrouteCipher_ac84bc97d5484b3ce13910081e34b613b}\label{classrouteCipher_ac84bc97d5484b3ce13910081e34b613b}} 
+\index{routeCipher@{routeCipher}!getValidCipherText@{getValidCipherText}}
+\index{getValidCipherText@{getValidCipherText}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{getValidCipherText()}{getValidCipherText()}}
+{\footnotesize\ttfamily std\+::string route\+Cipher\+::get\+Valid\+Cipher\+Text (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет корректность шифротекста 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Шифротекст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный шифротекст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Шифротекст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный шифротекст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст пуст или содержит недопустимые символы \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8cpp_source}{route\+Cipher.\+cpp}} строка \mbox{\hyperlink{routeCipher_8cpp_source_l00057}{57}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00058 \{}
+\DoxyCodeLine{00059     \textcolor{keywordflow}{if} (s.empty()) \{}
+\DoxyCodeLine{00060         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty cipher text"{}});}
+\DoxyCodeLine{00061     \}}
+\DoxyCodeLine{00062     }
+\DoxyCodeLine{00063     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{char} c : s) \{}
+\DoxyCodeLine{00064         \textcolor{keywordflow}{if} (!std::isalpha(c)) \{}
+\DoxyCodeLine{00065             \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Cipher text contains invalid characters"{}});}
+\DoxyCodeLine{00066         \}}
+\DoxyCodeLine{00067     \}}
+\DoxyCodeLine{00068     }
+\DoxyCodeLine{00069     \textcolor{keywordflow}{return} s;}
+\DoxyCodeLine{00070 \}}
+
+\end{DoxyCode}
+
+
+Используется в \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{decrypt()}}.
+
+\mbox{\Hypertarget{classrouteCipher_a76d2b0ff2d2549764e074aa64a5eac00}\label{classrouteCipher_a76d2b0ff2d2549764e074aa64a5eac00}} 
+\index{routeCipher@{routeCipher}!getValidKey@{getValidKey}}
+\index{getValidKey@{getValidKey}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{getValidKey()}{getValidKey()}}
+{\footnotesize\ttfamily std\+::string route\+Cipher\+::get\+Valid\+Key (\begin{DoxyParamCaption}\item[{int}]{k }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет корректность ключа 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em k} & Ключ для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строковое представление ключа 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em k} & Ключ для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строковое представление ключа 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ не положительный \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8cpp_source}{route\+Cipher.\+cpp}} строка \mbox{\hyperlink{routeCipher_8cpp_source_l00015}{15}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00016 \{}
+\DoxyCodeLine{00017     \textcolor{keywordflow}{if} (k <= 0) \{}
+\DoxyCodeLine{00018         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Key must be a positive integer"{}});}
+\DoxyCodeLine{00019     \}}
+\DoxyCodeLine{00020     \textcolor{keywordflow}{return} std::to\_string(k);}
+\DoxyCodeLine{00021 \}}
+
+\end{DoxyCode}
+
+
+Используется в \mbox{\hyperlink{routeCipher_8cpp_source_l00077}{route\+Cipher()}}.
+
+\mbox{\Hypertarget{classrouteCipher_a5e8d35a1cf21b8c882bcecbdf5fe8d63}\label{classrouteCipher_a5e8d35a1cf21b8c882bcecbdf5fe8d63}} 
+\index{routeCipher@{routeCipher}!getValidOpenText@{getValidOpenText}}
+\index{getValidOpenText@{getValidOpenText}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{getValidOpenText()}{getValidOpenText()}}
+{\footnotesize\ttfamily std\+::string route\+Cipher\+::get\+Valid\+Open\+Text (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет корректность открытого текста 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Открытый текст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Открытый текст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст пуст или содержит недопустимые символы \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8cpp_source}{route\+Cipher.\+cpp}} строка \mbox{\hyperlink{routeCipher_8cpp_source_l00029}{29}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00030 \{}
+\DoxyCodeLine{00031     \textcolor{keywordflow}{if} (s.empty()) \{}
+\DoxyCodeLine{00032         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty open text"{}});}
+\DoxyCodeLine{00033     \}}
+\DoxyCodeLine{00034     }
+\DoxyCodeLine{00035     \textcolor{keywordtype}{bool} has\_letters = \textcolor{keyword}{false};}
+\DoxyCodeLine{00036     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{char} c : s) \{}
+\DoxyCodeLine{00037         \textcolor{keywordflow}{if} (std::isalpha(c)) \{}
+\DoxyCodeLine{00038             has\_letters = \textcolor{keyword}{true};}
+\DoxyCodeLine{00039         \} \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (c != \textcolor{charliteral}{' '}) \{}
+\DoxyCodeLine{00040             \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Open text contains invalid characters"{}});}
+\DoxyCodeLine{00041         \}}
+\DoxyCodeLine{00042     \}}
+\DoxyCodeLine{00043     }
+\DoxyCodeLine{00044     \textcolor{keywordflow}{if} (!has\_letters) \{}
+\DoxyCodeLine{00045         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Open text does not contain letters"{}});}
+\DoxyCodeLine{00046     \}}
+\DoxyCodeLine{00047     }
+\DoxyCodeLine{00048     \textcolor{keywordflow}{return} s;}
+\DoxyCodeLine{00049 \}}
+
+\end{DoxyCode}
+
+
+Используется в \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{encrypt()}}.
+
+
+
+\doxysubsection{Данные класса}
+\mbox{\Hypertarget{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}\label{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}} 
+\index{routeCipher@{routeCipher}!key@{key}}
+\index{key@{key}!routeCipher@{routeCipher}}
+\doxysubsubsection{\texorpdfstring{key}{key}}
+{\footnotesize\ttfamily int route\+Cipher\+::key\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Ключ шифрования (количество столбцов в таблице) 
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher_8h_source}{route\+Cipher.\+h}} строка \mbox{\hyperlink{routeCipher_8h_source_l00032}{32}}
+
+
+
+Используется в \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{decrypt()}}, \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{encrypt()}} и \mbox{\hyperlink{routeCipher_8cpp_source_l00077}{route\+Cipher()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{routeCipher_8h}{route\+Cipher.\+h}}\item 
+\mbox{\hyperlink{routeCipher_8cpp}{route\+Cipher.\+cpp}}\end{DoxyCompactItemize}

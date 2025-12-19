@@ -1,0 +1,148 @@
+\begin{theindex}
+
+  \item {$\sim$Key4\_fixture}
+    \subitem {Key4\_fixture}, \hyperpage{10}
+  \item {$\sim$RussianKeyFixture}
+    \subitem {RussianKeyFixture}, \hyperpage{30}
+
+  \indexspace
+
+  \item {alphaNum}
+    \subitem {modAlphaCipher}, \hyperpage{20}
+
+  \indexspace
+
+  \item {cipher\_error}, \hyperpage{7}
+    \subitem {cipher\_error}, \hyperpage{8}
+  \item {convert}
+    \subitem {modAlphaCipher}, \hyperpage{13}
+
+  \indexspace
+
+  \item {decrypt}
+    \subitem {modAlphaCipher}, \hyperpage{14}
+    \subitem {routeCipher}, \hyperpage{23}
+
+  \indexspace
+
+  \item {encrypt}
+    \subitem {modAlphaCipher}, \hyperpage{15}
+    \subitem {routeCipher}, \hyperpage{24}
+
+  \indexspace
+
+  \item {getValidCipherText}
+    \subitem {modAlphaCipher}, \hyperpage{16}
+    \subitem {routeCipher}, \hyperpage{26}
+  \item {getValidKey}
+    \subitem {modAlphaCipher}, \hyperpage{17}
+    \subitem {routeCipher}, \hyperpage{27}
+  \item {getValidOpenText}
+    \subitem {modAlphaCipher}, \hyperpage{18}
+    \subitem {routeCipher}, \hyperpage{28}
+  \item {global\_locale}
+    \subitem {modAlphaCipher\_test.cpp}, \hyperpage{44}
+
+  \indexspace
+
+  \item {key}
+    \subitem {modAlphaCipher}, \hyperpage{20}
+    \subitem {routeCipher}, \hyperpage{29}
+  \item {Key4\_fixture}, \hyperpage{9}
+    \subitem {$\sim$Key4\_fixture}, \hyperpage{10}
+    \subitem {Key4\_fixture}, \hyperpage{9}
+    \subitem {p}, \hyperpage{10}
+
+  \indexspace
+
+  \item {LocaleSetup}, \hyperpage{10}
+    \subitem {LocaleSetup}, \hyperpage{11}
+
+  \indexspace
+
+  \item {main}
+    \subitem {modAlphaCipher\_test.cpp}, \hyperpage{37}
+    \subitem {routeCipher\_test.cpp}, \hyperpage{55}
+  \item {modAlphaCipher}, \hyperpage{11}
+    \subitem {alphaNum}, \hyperpage{20}
+    \subitem {convert}, \hyperpage{13}
+    \subitem {decrypt}, \hyperpage{14}
+    \subitem {encrypt}, \hyperpage{15}
+    \subitem {getValidCipherText}, \hyperpage{16}
+    \subitem {getValidKey}, \hyperpage{17}
+    \subitem {getValidOpenText}, \hyperpage{18}
+    \subitem {key}, \hyperpage{20}
+    \subitem {modAlphaCipher}, \hyperpage{12}
+    \subitem {numAlpha}, \hyperpage{21}
+    \subitem {removeNonAlpha}, \hyperpage{19}
+    \subitem {removeNonAlphaPublic}, \hyperpage{19}
+    \subitem {toUpperCase}, \hyperpage{20}
+  \item {modAlphaCipher.cpp}, \hyperpage{31}
+  \item {modAlphaCipher.h}, \hyperpage{34, 35}
+  \item {modAlphaCipher\_test.cpp}, \hyperpage{36}, \hyperpage{45}
+    \subitem {global\_locale}, \hyperpage{44}
+    \subitem {main}, \hyperpage{37}
+    \subitem {no\_throw\_decrypt}, \hyperpage{37}
+    \subitem {no\_throw\_encrypt}, \hyperpage{37}
+    \subitem {s2ws}, \hyperpage{38}
+    \subitem {SUITE}, \hyperpage{38--43}
+    \subitem {ws2s}, \hyperpage{44}
+
+  \indexspace
+
+  \item {no\_throw\_decrypt}
+    \subitem {modAlphaCipher\_test.cpp}, \hyperpage{37}
+  \item {no\_throw\_encrypt}
+    \subitem {modAlphaCipher\_test.cpp}, \hyperpage{37}
+  \item {numAlpha}
+    \subitem {modAlphaCipher}, \hyperpage{21}
+
+  \indexspace
+
+  \item {p}
+    \subitem {Key4\_fixture}, \hyperpage{10}
+    \subitem {RussianKeyFixture}, \hyperpage{30}
+
+  \indexspace
+
+  \item {removeNonAlpha}
+    \subitem {modAlphaCipher}, \hyperpage{19}
+  \item {removeNonAlphaPublic}
+    \subitem {modAlphaCipher}, \hyperpage{19}
+  \item {routeCipher}, \hyperpage{21}
+    \subitem {decrypt}, \hyperpage{23}
+    \subitem {encrypt}, \hyperpage{24}
+    \subitem {getValidCipherText}, \hyperpage{26}
+    \subitem {getValidKey}, \hyperpage{27}
+    \subitem {getValidOpenText}, \hyperpage{28}
+    \subitem {key}, \hyperpage{29}
+    \subitem {routeCipher}, \hyperpage{22}
+  \item {routeCipher.cpp}, \hyperpage{50}
+  \item {routeCipher.h}, \hyperpage{53, 54}
+  \item {routeCipher\_test.cpp}, \hyperpage{55}, \hyperpage{61}
+    \subitem {main}, \hyperpage{55}
+    \subitem {SUITE}, \hyperpage{56--60}
+  \item {RussianKeyFixture}, \hyperpage{29}
+    \subitem {$\sim$RussianKeyFixture}, \hyperpage{30}
+    \subitem {p}, \hyperpage{30}
+    \subitem {RussianKeyFixture}, \hyperpage{30}
+
+  \indexspace
+
+  \item {s2ws}
+    \subitem {modAlphaCipher\_test.cpp}, \hyperpage{38}
+  \item {SUITE}
+    \subitem {modAlphaCipher\_test.cpp}, \hyperpage{38--43}
+    \subitem {routeCipher\_test.cpp}, \hyperpage{56--60}
+
+  \indexspace
+
+  \item {toUpperCase}
+    \subitem {modAlphaCipher}, \hyperpage{20}
+
+  \indexspace
+
+  \item {ws2s}
+    \subitem {modAlphaCipher\_test.cpp}, \hyperpage{44}
+
+\end{theindex}

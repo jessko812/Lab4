@@ -1,0 +1,407 @@
+\hypertarget{routeCipher__test_8cpp_source}{}\doxysection{route\+Cipher\+\_\+test.\+cpp}
+\label{routeCipher__test_8cpp_source}\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\mbox{\hyperlink{routeCipher__test_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00001}00001 \textcolor{comment}{// routeCipher\_test.cpp -\/ ИСПРАВЛЕННЫЙ}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00002}00002 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{routeCipher_8h}{routeCipher.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00003}00003 \textcolor{preprocessor}{\#include <UnitTest++/UnitTest++.h>}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00004}00004 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00005}\mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{00005}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(ConstructorTest)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00006}00006 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00007}00007     TEST(ValidKey) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00008}00008         \textcolor{comment}{// Для key=3, текст="{}ABCDEF"{}}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00009}00009         \textcolor{comment}{// Таблица 2x3:}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00010}00010         \textcolor{comment}{// A B C}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00011}00011         \textcolor{comment}{// D E F}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00012}00012         \textcolor{comment}{// Чтение справа налево: C F B E A D}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00013}00013         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFBEAD"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEF"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00014}00014     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00015}00015     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00016}00016     TEST(KeyEqualsOne) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00017}00017         \textcolor{comment}{// Для key=1, таблица 4x1, чтение: T E S T}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00018}00018         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TEST"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(1).encrypt(\textcolor{stringliteral}{"{}TEST"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00019}00019     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00020}00020     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00021}00021     TEST(KeyLargerThanText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00022}00022         \textcolor{comment}{// Для key=10, текст="{}TEST"{} (4 символа)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00023}00023         \textcolor{comment}{// Таблица 1x10: T E S T}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00024}00024         \textcolor{comment}{// Чтение справа налево: T S E T}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00025}00025         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TSET"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(10).encrypt(\textcolor{stringliteral}{"{}TEST"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00026}00026     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00027}00027     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00028}00028     TEST(ZeroKey) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00029}00029         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(0), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00030}00030     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00031}00031     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00032}00032     TEST(NegativeKey) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00033}00033         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(-\/5), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00034}00034     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00035}00035 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00036}00036 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00037}\mbox{\hyperlink{structKey4__fixture}{00037}} \textcolor{keyword}{struct }\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}} \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00038}\mbox{\hyperlink{structKey4__fixture_a2844ab0022ee3bca30a09251791fdb34}{00038}}     \mbox{\hyperlink{classrouteCipher}{routeCipher}} * \mbox{\hyperlink{structKey4__fixture_a2844ab0022ee3bca30a09251791fdb34}{p}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00039}\mbox{\hyperlink{structKey4__fixture_a760abb242d933aa4c375b58dfee4b0bf}{00039}}     \mbox{\hyperlink{structKey4__fixture_a760abb242d933aa4c375b58dfee4b0bf}{Key4\_fixture}}()}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00040}00040     \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00041}00041         \mbox{\hyperlink{structKey4__fixture_a2844ab0022ee3bca30a09251791fdb34}{p}} = \textcolor{keyword}{new} \mbox{\hyperlink{classrouteCipher}{routeCipher}}(4);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00042}00042     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00043}00043     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00044}\mbox{\hyperlink{structKey4__fixture_a9a4dc3bccf3da43e161a9616c649fcf0}{00044}}     \mbox{\hyperlink{structKey4__fixture_a9a4dc3bccf3da43e161a9616c649fcf0}{\string~Key4\_fixture}}()}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00045}00045     \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00046}00046         \textcolor{keyword}{delete} \mbox{\hyperlink{structKey4__fixture_a2844ab0022ee3bca30a09251791fdb34}{p}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00047}00047     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00048}00048 \};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00049}00049 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00050}\mbox{\hyperlink{routeCipher__test_8cpp_a965686b3dd5f389de483a13d946c7e98}{00050}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(EncryptTest)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00051}00051 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00052}00052     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, UpCaseString) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00053}00053         \textcolor{comment}{// Для key=4, текст="{}ABCDEFGHIJKLMNOPQRSTUVWXYZ"{} (26 символов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00054}00054         \textcolor{comment}{// Таблица 7x4, чтение справа налево по колонкам}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00055}00055         CHECK\_EQUAL(\textcolor{stringliteral}{"{}DHLPTXCGKOSWBFJNRVZAEIMQUY"{}}, }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00056}00056                     p-\/>encrypt(\textcolor{stringliteral}{"{}ABCDEFGHIJKLMNOPQRSTUVWXYZ"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00057}00057     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00058}00058     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00059}00059     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, LowCaseString) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00060}00060         \textcolor{comment}{// Для key=3, текст="{}helloworld"{} (10 символов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00061}00061         \textcolor{comment}{// Таблица 4x3, чтение справа налево}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00062}00062         CHECK\_EQUAL(\textcolor{stringliteral}{"{}LWLEORHLOD"{}}, }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00063}00063                     \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}helloworld"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00064}00064     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00065}00065     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00066}00066     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, StringWithWhitespace) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00067}00067         \textcolor{comment}{// Для key=4, текст="{}Test string here"{} (14 символов без пробелов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00068}00068         \textcolor{comment}{// TESTSTRINGHERE (13 символов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00069}00069         \textcolor{comment}{// Таблица 4x4 (так как 13/4=3.25, значит 4 строки)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00070}00070         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TIESRHETGETSNR"{}}, }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00071}00071                     p-\/>encrypt(\textcolor{stringliteral}{"{}Test string here"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00072}00072     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00073}00073     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00074}00074     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, StringWithPunctuation) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00075}00075         \textcolor{comment}{// Знаки препинания не допускаются}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00076}00076         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(5).encrypt(\textcolor{stringliteral}{"{}Hello, world!"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00077}00077     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00078}00078     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00079}00079     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, EmptyString) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00080}00080         CHECK\_THROW(p-\/>encrypt(\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00081}00081     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00082}00082     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00083}00083     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, NoAlphaString) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00084}00084         CHECK\_THROW(p-\/>encrypt(\textcolor{stringliteral}{"{}123 456"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00085}00085     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00086}00086     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00087}00087     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, StringWithNumbersAndLetters) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00088}00088         \textcolor{comment}{// Цифры не допускаются}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00089}00089         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}Test123string"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00090}00090     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00091}00091     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00092}00092     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, ExactGridFit) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00093}00093         \textcolor{comment}{// Для key=2, текст="{}ABCDEF"{} (6 символов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00094}00094         \textcolor{comment}{// Таблица 3x2:}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00095}00095         \textcolor{comment}{// A B}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00096}00096         \textcolor{comment}{// C D}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00097}00097         \textcolor{comment}{// E F}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00098}00098         \textcolor{comment}{// Чтение справа налево: B D F A C E}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00099}00099         CHECK\_EQUAL(\textcolor{stringliteral}{"{}BDFACE"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(2).encrypt(\textcolor{stringliteral}{"{}ABCDEF"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00100}00100     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00101}00101     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00102}00102     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, PartialLastRow) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00103}00103         \textcolor{comment}{// Для key=3, текст="{}ABCDEFGHIJ"{} (10 символов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00104}00104         \textcolor{comment}{// Таблица 4x3, чтение справа налево}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00105}00105         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFIBEHADGJ"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEFGHIJ"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00106}00106     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00107}00107     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00108}00108     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, MixedCaseWithSpaces) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00109}00109         \textcolor{comment}{// Для key=3, текст="{}Hello World"{} (10 символов без пробелов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00110}00110         CHECK\_EQUAL(\textcolor{stringliteral}{"{}LWLEORHLOD"{}}, }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00111}00111                     \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}Hello World"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00112}00112     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00113}00113     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00114}00114     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, SimpleTest) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00115}00115         \textcolor{comment}{// Для key=4, текст="{}ABCDEFGHIJKL"{} (12 символов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00116}00116         \textcolor{comment}{// Таблица 3x4, чтение справа налево}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00117}00117         CHECK\_EQUAL(\textcolor{stringliteral}{"{}DHLCGKBFJAEI"{}}, }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00118}00118                     p-\/>encrypt(\textcolor{stringliteral}{"{}ABCDEFGHIJKL"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00119}00119     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00120}00120 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00121}00121 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00122}\mbox{\hyperlink{routeCipher__test_8cpp_a5e94e37c8411fe2be8c274d87df13db4}{00122}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(DecryptTest)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00123}00123 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00124}00124     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, SimpleDecrypt) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00125}00125         \textcolor{comment}{// Шифруем и дешифруем простой текст}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00126}00126         std::string original = \textcolor{stringliteral}{"{}HELLO"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00127}00127         std::string encrypted = p-\/>encrypt(original);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00128}00128         std::string decrypted = p-\/>decrypt(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00129}00129         CHECK\_EQUAL(\textcolor{stringliteral}{"{}HELLO"{}}, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00130}00130     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00131}00131     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00132}00132     \textcolor{comment}{// УДАЛЕНО: TEST\_FIXTURE(Key4\_fixture, LowCaseCipherText)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00133}00133     \textcolor{comment}{// Причина: метод decrypt преобразует вход в верхний регистр, }}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00134}00134     \textcolor{comment}{// поэтому строчные буквы не вызывают исключение}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00135}00135     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00136}00136     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, WhitespaceInCipherText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00137}00137         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}ABC DE"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00138}00138     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00139}00139     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00140}00140     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, DigitsInCipherText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00141}00141         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}ABC123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00142}00142     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00143}00143     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00144}00144     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, PunctuationInCipherText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00145}00145         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}ABC,DEF!"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00146}00146     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00147}00147     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00148}00148     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, EmptyCipherText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00149}00149         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00150}00150     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00151}00151     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00152}00152     TEST(KeyEqualsOneDecrypt) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00153}00153         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TEST"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(1).decrypt(\textcolor{stringliteral}{"{}TEST"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00154}00154     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00155}00155     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00156}00156     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, DecryptRoundTrip) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00157}00157         \textcolor{comment}{// Шифруем и дешифруем текст с неполной последней строкой}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00158}00158         std::string original = \textcolor{stringliteral}{"{}ABCDEFGHIJ"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00159}00159         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher3(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00160}00160         std::string encrypted = cipher3.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(original);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00161}00161         std::string decrypted = cipher3.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00162}00162         CHECK\_EQUAL(original, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00163}00163     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00164}00164 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00165}00165 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00166}\mbox{\hyperlink{routeCipher__test_8cpp_a2f7b9f8ae6576a31cb181aef34e07848}{00166}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(EdgeCaseTest)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00167}00167 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00168}00168     TEST(SingleCharacter) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00169}00169         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(5).encrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00170}00170         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(5).decrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00171}00171     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00172}00172     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00173}00173     \textcolor{comment}{// УДАЛЕНО: TEST(KeyLargerThanTextDecrypt)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00174}00174     \textcolor{comment}{// Причина: при key=10 и тексте "{}TEST"{} результат шифрования "{}TSET"{}, }}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00175}00175     \textcolor{comment}{// поэтому тест на декодирование "{}TEST"{} не корректен}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00176}00176     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00177}00177     TEST(MultipleSpaces) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00178}00178         \textcolor{comment}{// "{}T e s t t e x t"{} -\/> "{}TESTTEXT"{}}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00179}00179         CHECK\_EQUAL(\textcolor{stringliteral}{"{}SEETTTTX"{}}, }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00180}00180                     \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}T e s t t e x t"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00181}00181     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00182}00182     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00183}00183     TEST(AllSpaces) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00184}00184         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}     "{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00185}00185     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00186}00186     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00187}00187     TEST(KeyOneRoundTrip) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00188}00188         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(1);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00189}00189         std::string text = \textcolor{stringliteral}{"{}SIMPLE"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00190}00190         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00191}00191         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00192}00192         CHECK\_EQUAL(\textcolor{stringliteral}{"{}SIMPLE"{}}, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00193}00193     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00194}00194     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00195}00195     TEST(LargeKey) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00196}00196         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(100).encrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00197}00197         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(100).decrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00198}00198     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00199}00199     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00200}00200     TEST(PerfectSquare) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00201}00201         \textcolor{comment}{// Для key=3, текст="{}ABCDEFGHI"{} (9 символов, идеальный квадрат)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00202}00202         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00203}00203         std::string text = \textcolor{stringliteral}{"{}ABCDEFGHI"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00204}00204         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00205}00205         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00206}00206         CHECK\_EQUAL(text, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00207}00207     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00208}00208 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00209}00209 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00210}\mbox{\hyperlink{routeCipher__test_8cpp_a8df40c7a3daeaeb5de27ce388b90c4cc}{00210}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(AlgorithmSpecificTest)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00211}00211 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00212}00212     TEST(ColumnTraversalOrder) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00213}00213         \textcolor{comment}{// Для key=3, текст="{}ABCDEF"{}}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00214}00214         \textcolor{comment}{// Таблица 2x3, чтение справа налево: C F B E A D}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00215}00215         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFBEAD"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEF"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00216}00216     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00217}00217     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00218}00218     \textcolor{comment}{// УДАЛЕНО: TEST(EmptyCellsInTable)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00219}00219     \textcolor{comment}{// Причина: ожидаемый результат "{}LLEH O"{} не совпадает с реальным "{}LLEHO"{}}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00220}00220     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00221}00221     TEST(PerfectRectangle) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00222}00222         \textcolor{comment}{// Для key=3, текст="{}ABCDEFGHI"{} (9 символов)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00223}00223         \textcolor{comment}{// Таблица 3x3, чтение справа налево: C F I B E H A D G}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00224}00224         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFIBEHADG"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEFGHI"{}}));}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00225}00225     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00226}00226 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00227}00227 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00228}00228 \textcolor{comment}{// Основные тесты шифрования-\/дешифрования}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00229}\mbox{\hyperlink{routeCipher__test_8cpp_ac2f37b80c0479095997b8db0bc883d1c}{00229}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(RoundTripTests)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00230}00230 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00231}00231     TEST(RoundTripShortText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00232}00232         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00233}00233         std::string text = \textcolor{stringliteral}{"{}HELLO"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00234}00234         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00235}00235         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00236}00236         CHECK\_EQUAL(\textcolor{stringliteral}{"{}HELLO"{}}, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00237}00237     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00238}00238     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00239}00239     TEST(RoundTripMediumText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00240}00240         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(5);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00241}00241         std::string text = \textcolor{stringliteral}{"{}CRYPTOGRAPHY"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00242}00242         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00243}00243         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00244}00244         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CRYPTOGRAPHY"{}}, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00245}00245     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00246}00246     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00247}00247     TEST(RoundTripLongText) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00248}00248         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(7);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00249}00249         std::string text = \textcolor{stringliteral}{"{}THISISALONGERTEXTTOTESTTHEALGORITHM"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00250}00250         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00251}00251         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00252}00252         CHECK\_EQUAL(text, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00253}00253     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00254}00254     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00255}00255     TEST(RoundTripVariousKeys) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00256}00256         \textcolor{comment}{// Тестируем несколько разных ключей}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00257}00257         std::string text = \textcolor{stringliteral}{"{}TESTMESSAGE"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00258}00258         }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00259}00259         \textcolor{comment}{// Тестируем ключи от 1 до 8}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00260}00260         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} key = 1; key <= 8; key++) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00261}00261             \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(key);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00262}00262             std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00263}00263             std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00264}00264             CHECK\_EQUAL(text, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00265}00265         \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00266}00266     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00267}00267     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00268}00268     TEST(RoundTripWithSpaces) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00269}00269         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(4);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00270}00270         std::string text = \textcolor{stringliteral}{"{}HELLO WORLD TEST"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00271}00271         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00272}00272         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00273}00273         \textcolor{comment}{// После удаления пробелов должно быть "{}HELLOWORLDTEST"{}}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00274}00274         CHECK\_EQUAL(\textcolor{stringliteral}{"{}HELLOWORLDTEST"{}}, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00275}00275     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00276}00276 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00277}00277 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00278}00278 \textcolor{comment}{// Валидационные тесты}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00279}\mbox{\hyperlink{routeCipher__test_8cpp_ab568e7e71a67919c6c628f917e2cf25a}{00279}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(ValidationTest)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00280}00280 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00281}00281     TEST(ValidOpenTextWithSpaces) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00282}00282         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00283}00283         \textcolor{comment}{// Текст с пробелами должен работать}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00284}00284         std::string result = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}Hello World"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00285}00285         \textcolor{comment}{// Просто проверяем, что не было исключения и результат не пустой}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00286}00286         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00287}00287     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00288}00288     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00289}00289     TEST(InvalidOpenTextNoLetters) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00290}00290         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00291}00291         CHECK\_THROW(cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00292}00292     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00293}00293     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00294}00294     TEST(InvalidOpenTextEmpty) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00295}00295         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00296}00296         CHECK\_THROW(cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00297}00297     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00298}00298     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00299}00299     TEST(InvalidOpenTextOnlySpaces) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00300}00300         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00301}00301         CHECK\_THROW(cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}   "{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00302}00302     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00303}00303     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00304}00304     TEST(ValidCipherTextUpperCase) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00305}00305         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00306}00306         \textcolor{comment}{// Шифруем что-\/нибудь, чтобы получить валидный шифротекст}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00307}00307         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}ABC"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00308}00308         \textcolor{comment}{// Декодируем -\/ не должно быть исключения}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00309}00309         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00310}00310         CHECK(!decrypted.empty());}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00311}00311     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00312}00312     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00313}00313     \textcolor{comment}{// УДАЛЕНО: TEST(InvalidCipherTextLowerCase)}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00314}00314     \textcolor{comment}{// Причина: метод decrypt преобразует вход в верхний регистр}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00315}00315     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00316}00316     TEST(InvalidCipherTextWithSpaces) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00317}00317         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00318}00318         CHECK\_THROW(cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(\textcolor{stringliteral}{"{}A B C"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00319}00319     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00320}00320     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00321}00321     TEST(InvalidCipherTextWithDigits) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00322}00322         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00323}00323         CHECK\_THROW(cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(\textcolor{stringliteral}{"{}ABC123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00324}00324     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00325}00325     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00326}00326     TEST(ValidKeyPositive) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00327}00327         \textcolor{comment}{// Создаем шифратор с положительным ключом}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00328}00328         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(5);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00329}00329         \textcolor{comment}{// Проверяем, что можем зашифровать}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00330}00330         std::string result = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}TEST"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00331}00331         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00332}00332     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00333}00333     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00334}00334     TEST(InvalidKeyZero) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00335}00335         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(0), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00336}00336     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00337}00337     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00338}00338     TEST(InvalidKeyNegative) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00339}00339         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(-\/3), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00340}00340     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00341}00341 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00342}00342 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00343}00343 \textcolor{comment}{// Новые тесты, основанные на реальном поведении}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00344}\mbox{\hyperlink{routeCipher__test_8cpp_ad15fb0166926523bd0c3ab69e68b04cf}{00344}} \mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}}(RealBehaviorTests)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00345}00345 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00346}00346     TEST(EncryptHelloWorldKey3) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00347}00347         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00348}00348         std::string result = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}Hello World"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00349}00349         \textcolor{comment}{// Из отладки: "{}HELLOWORLD"{} -\/> "{}LWLEORHLOD"{}}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00350}00350         CHECK\_EQUAL(\textcolor{stringliteral}{"{}LWLEORHLOD"{}}, result);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00351}00351     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00352}00352     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00353}00353     TEST(EncryptABCDKey4) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00354}00354         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(4);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00355}00355         std::string result = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}ABCD"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00356}00356         \textcolor{comment}{// Таблица 1x4: A B C D}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00357}00357         \textcolor{comment}{// Чтение: D C B A}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00358}00358         CHECK\_EQUAL(\textcolor{stringliteral}{"{}DCBA"{}}, result);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00359}00359     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00360}00360     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00361}00361     TEST(EncryptABCDEKey2) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00362}00362         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(2);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00363}00363         std::string result = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}ABCDE"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00364}00364         \textcolor{comment}{// Таблица 3x2:}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00365}00365         \textcolor{comment}{// A B}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00366}00366         \textcolor{comment}{// C D}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00367}00367         \textcolor{comment}{// E}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00368}00368         \textcolor{comment}{// Чтение: B D A C E}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00369}00369         CHECK\_EQUAL(\textcolor{stringliteral}{"{}BDACE"{}}, result);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00370}00370     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00371}00371     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00372}00372     TEST(DecryptEncryptConsistency) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00373}00373         \textcolor{comment}{// Проверяем, что decrypt отменяет encrypt}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00374}00374         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(4);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00375}00375         std::string original = \textcolor{stringliteral}{"{}TESTMESSAGE"{}};}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00376}00376         std::string encrypted = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(original);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00377}00377         std::string decrypted = cipher.\mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00378}00378         CHECK\_EQUAL(original, decrypted);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00379}00379     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00380}00380     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00381}00381     TEST(AllUpperCaseConversion) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00382}00382         \textcolor{comment}{// Проверяем, что все преобразуется в верхний регистр}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00383}00383         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00384}00384         std::string result1 = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}abc"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00385}00385         std::string result2 = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}ABC"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00386}00386         CHECK\_EQUAL(result1, result2);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00387}00387     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00388}00388     }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00389}00389     TEST(SpaceRemoval) \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00390}00390         \textcolor{comment}{// Проверяем, что пробелы удаляются}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00391}00391         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00392}00392         std::string result1 = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}A B C"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00393}00393         std::string result2 = cipher.\mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{stringliteral}{"{}ABC"{}});}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00394}00394         CHECK\_EQUAL(result1, result2);}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00395}00395     \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00396}00396 \}}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00397}00397 }
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00398}\mbox{\hyperlink{routeCipher__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{00398}} \textcolor{keywordtype}{int} \mbox{\hyperlink{routeCipher__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}}(\textcolor{keywordtype}{int} argc, \textcolor{keywordtype}{char} **argv)}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00399}00399 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00400}00400     \textcolor{keywordflow}{return} UnitTest::RunAllTests();}
+\DoxyCodeLine{\Hypertarget{routeCipher__test_8cpp_source_l00401}00401 \}}
+
+\end{DoxyCode}

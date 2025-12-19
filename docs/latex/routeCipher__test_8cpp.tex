@@ -1,0 +1,551 @@
+\hypertarget{routeCipher__test_8cpp}{}\doxysection{Файл route\+Cipher\+\_\+test.\+cpp}
+\label{routeCipher__test_8cpp}\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+{\ttfamily \#include \char`\"{}route\+Cipher.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$Unit\+Test++/\+Unit\+Test++.\+h$>$}\newline
+Граф включаемых заголовочных файлов для route\+Cipher\+\_\+test.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{routeCipher__test_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structKey4__fixture}{Key4\+\_\+fixture}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}{SUITE}} (Constructor\+Test)
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_a965686b3dd5f389de483a13d946c7e98}{SUITE}} (Encrypt\+Test)
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_a5e94e37c8411fe2be8c274d87df13db4}{SUITE}} (Decrypt\+Test)
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_a2f7b9f8ae6576a31cb181aef34e07848}{SUITE}} (Edge\+Case\+Test)
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_a8df40c7a3daeaeb5de27ce388b90c4cc}{SUITE}} (Algorithm\+Specific\+Test)
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_ac2f37b80c0479095997b8db0bc883d1c}{SUITE}} (Round\+Trip\+Tests)
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_ab568e7e71a67919c6c628f917e2cf25a}{SUITE}} (Validation\+Test)
+\item 
+\mbox{\hyperlink{routeCipher__test_8cpp_ad15fb0166926523bd0c3ab69e68b04cf}{SUITE}} (Real\+Behavior\+Tests)
+\item 
+int \mbox{\hyperlink{routeCipher__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char $\ast$$\ast$argv)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Функции}
+\mbox{\Hypertarget{routeCipher__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}\label{routeCipher__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!main@{main}}
+\index{main@{main}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char $\ast$$\ast$}]{argv }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00398}{398}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00399 \{}
+\DoxyCodeLine{00400     \textcolor{keywordflow}{return} UnitTest::RunAllTests();}
+\DoxyCodeLine{00401 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{routeCipher__test_8cpp_a8df40c7a3daeaeb5de27ce388b90c4cc}\label{routeCipher__test_8cpp_a8df40c7a3daeaeb5de27ce388b90c4cc}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Algorithm\+Specific\+Test}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00210}{210}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00211 \{}
+\DoxyCodeLine{00212     TEST(ColumnTraversalOrder) \{}
+\DoxyCodeLine{00213         \textcolor{comment}{// Для key=3, текст="{}ABCDEF"{}}}
+\DoxyCodeLine{00214         \textcolor{comment}{// Таблица 2x3, чтение справа налево: C F B E A D}}
+\DoxyCodeLine{00215         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFBEAD"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEF"{}}));}
+\DoxyCodeLine{00216     \}}
+\DoxyCodeLine{00217     }
+\DoxyCodeLine{00218     \textcolor{comment}{// УДАЛЕНО: TEST(EmptyCellsInTable)}}
+\DoxyCodeLine{00219     \textcolor{comment}{// Причина: ожидаемый результат "{}LLEH O"{} не совпадает с реальным "{}LLEHO"{}}}
+\DoxyCodeLine{00220     }
+\DoxyCodeLine{00221     TEST(PerfectRectangle) \{}
+\DoxyCodeLine{00222         \textcolor{comment}{// Для key=3, текст="{}ABCDEFGHI"{} (9 символов)}}
+\DoxyCodeLine{00223         \textcolor{comment}{// Таблица 3x3, чтение справа налево: C F I B E H A D G}}
+\DoxyCodeLine{00224         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFIBEHADG"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEFGHI"{}}));}
+\DoxyCodeLine{00225     \}}
+\DoxyCodeLine{00226 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}\label{routeCipher__test_8cpp_ac744746d1a94326837403a8c5bbdcdc8}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Constructor\+Test}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00005}{5}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00006 \{}
+\DoxyCodeLine{00007     TEST(ValidKey) \{}
+\DoxyCodeLine{00008         \textcolor{comment}{// Для key=3, текст="{}ABCDEF"{}}}
+\DoxyCodeLine{00009         \textcolor{comment}{// Таблица 2x3:}}
+\DoxyCodeLine{00010         \textcolor{comment}{// A B C}}
+\DoxyCodeLine{00011         \textcolor{comment}{// D E F}}
+\DoxyCodeLine{00012         \textcolor{comment}{// Чтение справа налево: C F B E A D}}
+\DoxyCodeLine{00013         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFBEAD"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEF"{}}));}
+\DoxyCodeLine{00014     \}}
+\DoxyCodeLine{00015     }
+\DoxyCodeLine{00016     TEST(KeyEqualsOne) \{}
+\DoxyCodeLine{00017         \textcolor{comment}{// Для key=1, таблица 4x1, чтение: T E S T}}
+\DoxyCodeLine{00018         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TEST"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(1).encrypt(\textcolor{stringliteral}{"{}TEST"{}}));}
+\DoxyCodeLine{00019     \}}
+\DoxyCodeLine{00020     }
+\DoxyCodeLine{00021     TEST(KeyLargerThanText) \{}
+\DoxyCodeLine{00022         \textcolor{comment}{// Для key=10, текст="{}TEST"{} (4 символа)}}
+\DoxyCodeLine{00023         \textcolor{comment}{// Таблица 1x10: T E S T}}
+\DoxyCodeLine{00024         \textcolor{comment}{// Чтение справа налево: T S E T}}
+\DoxyCodeLine{00025         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TSET"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(10).encrypt(\textcolor{stringliteral}{"{}TEST"{}}));}
+\DoxyCodeLine{00026     \}}
+\DoxyCodeLine{00027     }
+\DoxyCodeLine{00028     TEST(ZeroKey) \{}
+\DoxyCodeLine{00029         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(0), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00030     \}}
+\DoxyCodeLine{00031     }
+\DoxyCodeLine{00032     TEST(NegativeKey) \{}
+\DoxyCodeLine{00033         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(-\/5), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00034     \}}
+\DoxyCodeLine{00035 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{routeCipher__test_8cpp_a5e94e37c8411fe2be8c274d87df13db4}\label{routeCipher__test_8cpp_a5e94e37c8411fe2be8c274d87df13db4}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Decrypt\+Test}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00122}{122}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00123 \{}
+\DoxyCodeLine{00124     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, SimpleDecrypt) \{}
+\DoxyCodeLine{00125         \textcolor{comment}{// Шифруем и дешифруем простой текст}}
+\DoxyCodeLine{00126         std::string original = \textcolor{stringliteral}{"{}HELLO"{}};}
+\DoxyCodeLine{00127         std::string encrypted = p-\/>encrypt(original);}
+\DoxyCodeLine{00128         std::string decrypted = p-\/>decrypt(encrypted);}
+\DoxyCodeLine{00129         CHECK\_EQUAL(\textcolor{stringliteral}{"{}HELLO"{}}, decrypted);}
+\DoxyCodeLine{00130     \}}
+\DoxyCodeLine{00131     }
+\DoxyCodeLine{00132     \textcolor{comment}{// УДАЛЕНО: TEST\_FIXTURE(Key4\_fixture, LowCaseCipherText)}}
+\DoxyCodeLine{00133     \textcolor{comment}{// Причина: метод decrypt преобразует вход в верхний регистр, }}
+\DoxyCodeLine{00134     \textcolor{comment}{// поэтому строчные буквы не вызывают исключение}}
+\DoxyCodeLine{00135     }
+\DoxyCodeLine{00136     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, WhitespaceInCipherText) \{}
+\DoxyCodeLine{00137         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}ABC DE"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00138     \}}
+\DoxyCodeLine{00139     }
+\DoxyCodeLine{00140     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, DigitsInCipherText) \{}
+\DoxyCodeLine{00141         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}ABC123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00142     \}}
+\DoxyCodeLine{00143     }
+\DoxyCodeLine{00144     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, PunctuationInCipherText) \{}
+\DoxyCodeLine{00145         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}ABC,DEF!"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00146     \}}
+\DoxyCodeLine{00147     }
+\DoxyCodeLine{00148     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, EmptyCipherText) \{}
+\DoxyCodeLine{00149         CHECK\_THROW(p-\/>decrypt(\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00150     \}}
+\DoxyCodeLine{00151     }
+\DoxyCodeLine{00152     TEST(KeyEqualsOneDecrypt) \{}
+\DoxyCodeLine{00153         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TEST"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(1).decrypt(\textcolor{stringliteral}{"{}TEST"{}}));}
+\DoxyCodeLine{00154     \}}
+\DoxyCodeLine{00155     }
+\DoxyCodeLine{00156     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, DecryptRoundTrip) \{}
+\DoxyCodeLine{00157         \textcolor{comment}{// Шифруем и дешифруем текст с неполной последней строкой}}
+\DoxyCodeLine{00158         std::string original = \textcolor{stringliteral}{"{}ABCDEFGHIJ"{}};}
+\DoxyCodeLine{00159         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher3(3);}
+\DoxyCodeLine{00160         std::string encrypted = cipher3.encrypt(original);}
+\DoxyCodeLine{00161         std::string decrypted = cipher3.decrypt(encrypted);}
+\DoxyCodeLine{00162         CHECK\_EQUAL(original, decrypted);}
+\DoxyCodeLine{00163     \}}
+\DoxyCodeLine{00164 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{route\+Cipher\+::decrypt()}} и \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{route\+Cipher\+::encrypt()}}.
+
+\mbox{\Hypertarget{routeCipher__test_8cpp_a2f7b9f8ae6576a31cb181aef34e07848}\label{routeCipher__test_8cpp_a2f7b9f8ae6576a31cb181aef34e07848}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [4/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Edge\+Case\+Test}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00166}{166}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00167 \{}
+\DoxyCodeLine{00168     TEST(SingleCharacter) \{}
+\DoxyCodeLine{00169         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(5).encrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{00170         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(5).decrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{00171     \}}
+\DoxyCodeLine{00172     }
+\DoxyCodeLine{00173     \textcolor{comment}{// УДАЛЕНО: TEST(KeyLargerThanTextDecrypt)}}
+\DoxyCodeLine{00174     \textcolor{comment}{// Причина: при key=10 и тексте "{}TEST"{} результат шифрования "{}TSET"{}, }}
+\DoxyCodeLine{00175     \textcolor{comment}{// поэтому тест на декодирование "{}TEST"{} не корректен}}
+\DoxyCodeLine{00176     }
+\DoxyCodeLine{00177     TEST(MultipleSpaces) \{}
+\DoxyCodeLine{00178         \textcolor{comment}{// "{}T e s t t e x t"{} -\/> "{}TESTTEXT"{}}}
+\DoxyCodeLine{00179         CHECK\_EQUAL(\textcolor{stringliteral}{"{}SEETTTTX"{}}, }
+\DoxyCodeLine{00180                     \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}T e s t t e x t"{}}));}
+\DoxyCodeLine{00181     \}}
+\DoxyCodeLine{00182     }
+\DoxyCodeLine{00183     TEST(AllSpaces) \{}
+\DoxyCodeLine{00184         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}     "{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00185     \}}
+\DoxyCodeLine{00186     }
+\DoxyCodeLine{00187     TEST(KeyOneRoundTrip) \{}
+\DoxyCodeLine{00188         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(1);}
+\DoxyCodeLine{00189         std::string text = \textcolor{stringliteral}{"{}SIMPLE"{}};}
+\DoxyCodeLine{00190         std::string encrypted = cipher.encrypt(text);}
+\DoxyCodeLine{00191         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00192         CHECK\_EQUAL(\textcolor{stringliteral}{"{}SIMPLE"{}}, decrypted);}
+\DoxyCodeLine{00193     \}}
+\DoxyCodeLine{00194     }
+\DoxyCodeLine{00195     TEST(LargeKey) \{}
+\DoxyCodeLine{00196         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(100).encrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{00197         CHECK\_EQUAL(\textcolor{stringliteral}{"{}A"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(100).decrypt(\textcolor{stringliteral}{"{}A"{}}));}
+\DoxyCodeLine{00198     \}}
+\DoxyCodeLine{00199     }
+\DoxyCodeLine{00200     TEST(PerfectSquare) \{}
+\DoxyCodeLine{00201         \textcolor{comment}{// Для key=3, текст="{}ABCDEFGHI"{} (9 символов, идеальный квадрат)}}
+\DoxyCodeLine{00202         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00203         std::string text = \textcolor{stringliteral}{"{}ABCDEFGHI"{}};}
+\DoxyCodeLine{00204         std::string encrypted = cipher.encrypt(text);}
+\DoxyCodeLine{00205         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00206         CHECK\_EQUAL(text, decrypted);}
+\DoxyCodeLine{00207     \}}
+\DoxyCodeLine{00208 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{route\+Cipher\+::decrypt()}} и \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{route\+Cipher\+::encrypt()}}.
+
+\mbox{\Hypertarget{routeCipher__test_8cpp_a965686b3dd5f389de483a13d946c7e98}\label{routeCipher__test_8cpp_a965686b3dd5f389de483a13d946c7e98}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [5/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Encrypt\+Test}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00050}{50}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00051 \{}
+\DoxyCodeLine{00052     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, UpCaseString) \{}
+\DoxyCodeLine{00053         \textcolor{comment}{// Для key=4, текст="{}ABCDEFGHIJKLMNOPQRSTUVWXYZ"{} (26 символов)}}
+\DoxyCodeLine{00054         \textcolor{comment}{// Таблица 7x4, чтение справа налево по колонкам}}
+\DoxyCodeLine{00055         CHECK\_EQUAL(\textcolor{stringliteral}{"{}DHLPTXCGKOSWBFJNRVZAEIMQUY"{}}, }
+\DoxyCodeLine{00056                     p-\/>encrypt(\textcolor{stringliteral}{"{}ABCDEFGHIJKLMNOPQRSTUVWXYZ"{}}));}
+\DoxyCodeLine{00057     \}}
+\DoxyCodeLine{00058     }
+\DoxyCodeLine{00059     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, LowCaseString) \{}
+\DoxyCodeLine{00060         \textcolor{comment}{// Для key=3, текст="{}helloworld"{} (10 символов)}}
+\DoxyCodeLine{00061         \textcolor{comment}{// Таблица 4x3, чтение справа налево}}
+\DoxyCodeLine{00062         CHECK\_EQUAL(\textcolor{stringliteral}{"{}LWLEORHLOD"{}}, }
+\DoxyCodeLine{00063                     \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}helloworld"{}}));}
+\DoxyCodeLine{00064     \}}
+\DoxyCodeLine{00065     }
+\DoxyCodeLine{00066     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, StringWithWhitespace) \{}
+\DoxyCodeLine{00067         \textcolor{comment}{// Для key=4, текст="{}Test string here"{} (14 символов без пробелов)}}
+\DoxyCodeLine{00068         \textcolor{comment}{// TESTSTRINGHERE (13 символов)}}
+\DoxyCodeLine{00069         \textcolor{comment}{// Таблица 4x4 (так как 13/4=3.25, значит 4 строки)}}
+\DoxyCodeLine{00070         CHECK\_EQUAL(\textcolor{stringliteral}{"{}TIESRHETGETSNR"{}}, }
+\DoxyCodeLine{00071                     p-\/>encrypt(\textcolor{stringliteral}{"{}Test string here"{}}));}
+\DoxyCodeLine{00072     \}}
+\DoxyCodeLine{00073     }
+\DoxyCodeLine{00074     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, StringWithPunctuation) \{}
+\DoxyCodeLine{00075         \textcolor{comment}{// Знаки препинания не допускаются}}
+\DoxyCodeLine{00076         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(5).encrypt(\textcolor{stringliteral}{"{}Hello, world!"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00077     \}}
+\DoxyCodeLine{00078     }
+\DoxyCodeLine{00079     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, EmptyString) \{}
+\DoxyCodeLine{00080         CHECK\_THROW(p-\/>encrypt(\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00081     \}}
+\DoxyCodeLine{00082     }
+\DoxyCodeLine{00083     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, NoAlphaString) \{}
+\DoxyCodeLine{00084         CHECK\_THROW(p-\/>encrypt(\textcolor{stringliteral}{"{}123 456"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00085     \}}
+\DoxyCodeLine{00086     }
+\DoxyCodeLine{00087     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, StringWithNumbersAndLetters) \{}
+\DoxyCodeLine{00088         \textcolor{comment}{// Цифры не допускаются}}
+\DoxyCodeLine{00089         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}Test123string"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00090     \}}
+\DoxyCodeLine{00091     }
+\DoxyCodeLine{00092     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, ExactGridFit) \{}
+\DoxyCodeLine{00093         \textcolor{comment}{// Для key=2, текст="{}ABCDEF"{} (6 символов)}}
+\DoxyCodeLine{00094         \textcolor{comment}{// Таблица 3x2:}}
+\DoxyCodeLine{00095         \textcolor{comment}{// A B}}
+\DoxyCodeLine{00096         \textcolor{comment}{// C D}}
+\DoxyCodeLine{00097         \textcolor{comment}{// E F}}
+\DoxyCodeLine{00098         \textcolor{comment}{// Чтение справа налево: B D F A C E}}
+\DoxyCodeLine{00099         CHECK\_EQUAL(\textcolor{stringliteral}{"{}BDFACE"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(2).encrypt(\textcolor{stringliteral}{"{}ABCDEF"{}}));}
+\DoxyCodeLine{00100     \}}
+\DoxyCodeLine{00101     }
+\DoxyCodeLine{00102     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, PartialLastRow) \{}
+\DoxyCodeLine{00103         \textcolor{comment}{// Для key=3, текст="{}ABCDEFGHIJ"{} (10 символов)}}
+\DoxyCodeLine{00104         \textcolor{comment}{// Таблица 4x3, чтение справа налево}}
+\DoxyCodeLine{00105         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CFIBEHADGJ"{}}, \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}ABCDEFGHIJ"{}}));}
+\DoxyCodeLine{00106     \}}
+\DoxyCodeLine{00107     }
+\DoxyCodeLine{00108     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, MixedCaseWithSpaces) \{}
+\DoxyCodeLine{00109         \textcolor{comment}{// Для key=3, текст="{}Hello World"{} (10 символов без пробелов)}}
+\DoxyCodeLine{00110         CHECK\_EQUAL(\textcolor{stringliteral}{"{}LWLEORHLOD"{}}, }
+\DoxyCodeLine{00111                     \mbox{\hyperlink{classrouteCipher}{routeCipher}}(3).encrypt(\textcolor{stringliteral}{"{}Hello World"{}}));}
+\DoxyCodeLine{00112     \}}
+\DoxyCodeLine{00113     }
+\DoxyCodeLine{00114     TEST\_FIXTURE(\mbox{\hyperlink{structKey4__fixture}{Key4\_fixture}}, SimpleTest) \{}
+\DoxyCodeLine{00115         \textcolor{comment}{// Для key=4, текст="{}ABCDEFGHIJKL"{} (12 символов)}}
+\DoxyCodeLine{00116         \textcolor{comment}{// Таблица 3x4, чтение справа налево}}
+\DoxyCodeLine{00117         CHECK\_EQUAL(\textcolor{stringliteral}{"{}DHLCGKBFJAEI"{}}, }
+\DoxyCodeLine{00118                     p-\/>encrypt(\textcolor{stringliteral}{"{}ABCDEFGHIJKL"{}}));}
+\DoxyCodeLine{00119     \}}
+\DoxyCodeLine{00120 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{routeCipher__test_8cpp_ad15fb0166926523bd0c3ab69e68b04cf}\label{routeCipher__test_8cpp_ad15fb0166926523bd0c3ab69e68b04cf}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [6/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Real\+Behavior\+Tests}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00344}{344}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00345 \{}
+\DoxyCodeLine{00346     TEST(EncryptHelloWorldKey3) \{}
+\DoxyCodeLine{00347         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00348         std::string result = cipher.encrypt(\textcolor{stringliteral}{"{}Hello World"{}});}
+\DoxyCodeLine{00349         \textcolor{comment}{// Из отладки: "{}HELLOWORLD"{} -\/> "{}LWLEORHLOD"{}}}
+\DoxyCodeLine{00350         CHECK\_EQUAL(\textcolor{stringliteral}{"{}LWLEORHLOD"{}}, result);}
+\DoxyCodeLine{00351     \}}
+\DoxyCodeLine{00352     }
+\DoxyCodeLine{00353     TEST(EncryptABCDKey4) \{}
+\DoxyCodeLine{00354         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(4);}
+\DoxyCodeLine{00355         std::string result = cipher.encrypt(\textcolor{stringliteral}{"{}ABCD"{}});}
+\DoxyCodeLine{00356         \textcolor{comment}{// Таблица 1x4: A B C D}}
+\DoxyCodeLine{00357         \textcolor{comment}{// Чтение: D C B A}}
+\DoxyCodeLine{00358         CHECK\_EQUAL(\textcolor{stringliteral}{"{}DCBA"{}}, result);}
+\DoxyCodeLine{00359     \}}
+\DoxyCodeLine{00360     }
+\DoxyCodeLine{00361     TEST(EncryptABCDEKey2) \{}
+\DoxyCodeLine{00362         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(2);}
+\DoxyCodeLine{00363         std::string result = cipher.encrypt(\textcolor{stringliteral}{"{}ABCDE"{}});}
+\DoxyCodeLine{00364         \textcolor{comment}{// Таблица 3x2:}}
+\DoxyCodeLine{00365         \textcolor{comment}{// A B}}
+\DoxyCodeLine{00366         \textcolor{comment}{// C D}}
+\DoxyCodeLine{00367         \textcolor{comment}{// E}}
+\DoxyCodeLine{00368         \textcolor{comment}{// Чтение: B D A C E}}
+\DoxyCodeLine{00369         CHECK\_EQUAL(\textcolor{stringliteral}{"{}BDACE"{}}, result);}
+\DoxyCodeLine{00370     \}}
+\DoxyCodeLine{00371     }
+\DoxyCodeLine{00372     TEST(DecryptEncryptConsistency) \{}
+\DoxyCodeLine{00373         \textcolor{comment}{// Проверяем, что decrypt отменяет encrypt}}
+\DoxyCodeLine{00374         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(4);}
+\DoxyCodeLine{00375         std::string original = \textcolor{stringliteral}{"{}TESTMESSAGE"{}};}
+\DoxyCodeLine{00376         std::string encrypted = cipher.encrypt(original);}
+\DoxyCodeLine{00377         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00378         CHECK\_EQUAL(original, decrypted);}
+\DoxyCodeLine{00379     \}}
+\DoxyCodeLine{00380     }
+\DoxyCodeLine{00381     TEST(AllUpperCaseConversion) \{}
+\DoxyCodeLine{00382         \textcolor{comment}{// Проверяем, что все преобразуется в верхний регистр}}
+\DoxyCodeLine{00383         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00384         std::string result1 = cipher.encrypt(\textcolor{stringliteral}{"{}abc"{}});}
+\DoxyCodeLine{00385         std::string result2 = cipher.encrypt(\textcolor{stringliteral}{"{}ABC"{}});}
+\DoxyCodeLine{00386         CHECK\_EQUAL(result1, result2);}
+\DoxyCodeLine{00387     \}}
+\DoxyCodeLine{00388     }
+\DoxyCodeLine{00389     TEST(SpaceRemoval) \{}
+\DoxyCodeLine{00390         \textcolor{comment}{// Проверяем, что пробелы удаляются}}
+\DoxyCodeLine{00391         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00392         std::string result1 = cipher.encrypt(\textcolor{stringliteral}{"{}A B C"{}});}
+\DoxyCodeLine{00393         std::string result2 = cipher.encrypt(\textcolor{stringliteral}{"{}ABC"{}});}
+\DoxyCodeLine{00394         CHECK\_EQUAL(result1, result2);}
+\DoxyCodeLine{00395     \}}
+\DoxyCodeLine{00396 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{route\+Cipher\+::decrypt()}} и \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{route\+Cipher\+::encrypt()}}.
+
+\mbox{\Hypertarget{routeCipher__test_8cpp_ac2f37b80c0479095997b8db0bc883d1c}\label{routeCipher__test_8cpp_ac2f37b80c0479095997b8db0bc883d1c}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [7/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Round\+Trip\+Tests}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00229}{229}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00230 \{}
+\DoxyCodeLine{00231     TEST(RoundTripShortText) \{}
+\DoxyCodeLine{00232         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00233         std::string text = \textcolor{stringliteral}{"{}HELLO"{}};}
+\DoxyCodeLine{00234         std::string encrypted = cipher.encrypt(text);}
+\DoxyCodeLine{00235         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00236         CHECK\_EQUAL(\textcolor{stringliteral}{"{}HELLO"{}}, decrypted);}
+\DoxyCodeLine{00237     \}}
+\DoxyCodeLine{00238     }
+\DoxyCodeLine{00239     TEST(RoundTripMediumText) \{}
+\DoxyCodeLine{00240         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(5);}
+\DoxyCodeLine{00241         std::string text = \textcolor{stringliteral}{"{}CRYPTOGRAPHY"{}};}
+\DoxyCodeLine{00242         std::string encrypted = cipher.encrypt(text);}
+\DoxyCodeLine{00243         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00244         CHECK\_EQUAL(\textcolor{stringliteral}{"{}CRYPTOGRAPHY"{}}, decrypted);}
+\DoxyCodeLine{00245     \}}
+\DoxyCodeLine{00246     }
+\DoxyCodeLine{00247     TEST(RoundTripLongText) \{}
+\DoxyCodeLine{00248         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(7);}
+\DoxyCodeLine{00249         std::string text = \textcolor{stringliteral}{"{}THISISALONGERTEXTTOTESTTHEALGORITHM"{}};}
+\DoxyCodeLine{00250         std::string encrypted = cipher.encrypt(text);}
+\DoxyCodeLine{00251         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00252         CHECK\_EQUAL(text, decrypted);}
+\DoxyCodeLine{00253     \}}
+\DoxyCodeLine{00254     }
+\DoxyCodeLine{00255     TEST(RoundTripVariousKeys) \{}
+\DoxyCodeLine{00256         \textcolor{comment}{// Тестируем несколько разных ключей}}
+\DoxyCodeLine{00257         std::string text = \textcolor{stringliteral}{"{}TESTMESSAGE"{}};}
+\DoxyCodeLine{00258         }
+\DoxyCodeLine{00259         \textcolor{comment}{// Тестируем ключи от 1 до 8}}
+\DoxyCodeLine{00260         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} key = 1; key <= 8; key++) \{}
+\DoxyCodeLine{00261             \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(key);}
+\DoxyCodeLine{00262             std::string encrypted = cipher.encrypt(text);}
+\DoxyCodeLine{00263             std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00264             CHECK\_EQUAL(text, decrypted);}
+\DoxyCodeLine{00265         \}}
+\DoxyCodeLine{00266     \}}
+\DoxyCodeLine{00267     }
+\DoxyCodeLine{00268     TEST(RoundTripWithSpaces) \{}
+\DoxyCodeLine{00269         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(4);}
+\DoxyCodeLine{00270         std::string text = \textcolor{stringliteral}{"{}HELLO WORLD TEST"{}};}
+\DoxyCodeLine{00271         std::string encrypted = cipher.encrypt(text);}
+\DoxyCodeLine{00272         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00273         \textcolor{comment}{// После удаления пробелов должно быть "{}HELLOWORLDTEST"{}}}
+\DoxyCodeLine{00274         CHECK\_EQUAL(\textcolor{stringliteral}{"{}HELLOWORLDTEST"{}}, decrypted);}
+\DoxyCodeLine{00275     \}}
+\DoxyCodeLine{00276 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{route\+Cipher\+::decrypt()}} и \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{route\+Cipher\+::encrypt()}}.
+
+\mbox{\Hypertarget{routeCipher__test_8cpp_ab568e7e71a67919c6c628f917e2cf25a}\label{routeCipher__test_8cpp_ab568e7e71a67919c6c628f917e2cf25a}} 
+\index{routeCipher\_test.cpp@{routeCipher\_test.cpp}!SUITE@{SUITE}}
+\index{SUITE@{SUITE}!routeCipher\_test.cpp@{routeCipher\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{SUITE()}{SUITE()}\hspace{0.1cm}{\footnotesize\ttfamily [8/8]}}
+{\footnotesize\ttfamily SUITE (\begin{DoxyParamCaption}\item[{Validation\+Test}]{ }\end{DoxyParamCaption})}
+
+
+
+См. определение в файле \mbox{\hyperlink{routeCipher__test_8cpp_source}{route\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{routeCipher__test_8cpp_source_l00279}{279}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00280 \{}
+\DoxyCodeLine{00281     TEST(ValidOpenTextWithSpaces) \{}
+\DoxyCodeLine{00282         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00283         \textcolor{comment}{// Текст с пробелами должен работать}}
+\DoxyCodeLine{00284         std::string result = cipher.encrypt(\textcolor{stringliteral}{"{}Hello World"{}});}
+\DoxyCodeLine{00285         \textcolor{comment}{// Просто проверяем, что не было исключения и результат не пустой}}
+\DoxyCodeLine{00286         CHECK(!result.empty());}
+\DoxyCodeLine{00287     \}}
+\DoxyCodeLine{00288     }
+\DoxyCodeLine{00289     TEST(InvalidOpenTextNoLetters) \{}
+\DoxyCodeLine{00290         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00291         CHECK\_THROW(cipher.encrypt(\textcolor{stringliteral}{"{}123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00292     \}}
+\DoxyCodeLine{00293     }
+\DoxyCodeLine{00294     TEST(InvalidOpenTextEmpty) \{}
+\DoxyCodeLine{00295         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00296         CHECK\_THROW(cipher.encrypt(\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00297     \}}
+\DoxyCodeLine{00298     }
+\DoxyCodeLine{00299     TEST(InvalidOpenTextOnlySpaces) \{}
+\DoxyCodeLine{00300         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00301         CHECK\_THROW(cipher.encrypt(\textcolor{stringliteral}{"{}   "{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00302     \}}
+\DoxyCodeLine{00303     }
+\DoxyCodeLine{00304     TEST(ValidCipherTextUpperCase) \{}
+\DoxyCodeLine{00305         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00306         \textcolor{comment}{// Шифруем что-\/нибудь, чтобы получить валидный шифротекст}}
+\DoxyCodeLine{00307         std::string encrypted = cipher.encrypt(\textcolor{stringliteral}{"{}ABC"{}});}
+\DoxyCodeLine{00308         \textcolor{comment}{// Декодируем -\/ не должно быть исключения}}
+\DoxyCodeLine{00309         std::string decrypted = cipher.decrypt(encrypted);}
+\DoxyCodeLine{00310         CHECK(!decrypted.empty());}
+\DoxyCodeLine{00311     \}}
+\DoxyCodeLine{00312     }
+\DoxyCodeLine{00313     \textcolor{comment}{// УДАЛЕНО: TEST(InvalidCipherTextLowerCase)}}
+\DoxyCodeLine{00314     \textcolor{comment}{// Причина: метод decrypt преобразует вход в верхний регистр}}
+\DoxyCodeLine{00315     }
+\DoxyCodeLine{00316     TEST(InvalidCipherTextWithSpaces) \{}
+\DoxyCodeLine{00317         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00318         CHECK\_THROW(cipher.decrypt(\textcolor{stringliteral}{"{}A B C"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00319     \}}
+\DoxyCodeLine{00320     }
+\DoxyCodeLine{00321     TEST(InvalidCipherTextWithDigits) \{}
+\DoxyCodeLine{00322         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(3);}
+\DoxyCodeLine{00323         CHECK\_THROW(cipher.decrypt(\textcolor{stringliteral}{"{}ABC123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00324     \}}
+\DoxyCodeLine{00325     }
+\DoxyCodeLine{00326     TEST(ValidKeyPositive) \{}
+\DoxyCodeLine{00327         \textcolor{comment}{// Создаем шифратор с положительным ключом}}
+\DoxyCodeLine{00328         \mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(5);}
+\DoxyCodeLine{00329         \textcolor{comment}{// Проверяем, что можем зашифровать}}
+\DoxyCodeLine{00330         std::string result = cipher.encrypt(\textcolor{stringliteral}{"{}TEST"{}});}
+\DoxyCodeLine{00331         CHECK(!result.empty());}
+\DoxyCodeLine{00332     \}}
+\DoxyCodeLine{00333     }
+\DoxyCodeLine{00334     TEST(InvalidKeyZero) \{}
+\DoxyCodeLine{00335         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(0), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00336     \}}
+\DoxyCodeLine{00337     }
+\DoxyCodeLine{00338     TEST(InvalidKeyNegative) \{}
+\DoxyCodeLine{00339         CHECK\_THROW(\mbox{\hyperlink{classrouteCipher}{routeCipher}} cipher(-\/3), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{00340     \}}
+\DoxyCodeLine{00341 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{routeCipher_8cpp_source_l00161}{route\+Cipher\+::decrypt()}} и \mbox{\hyperlink{routeCipher_8cpp_source_l00092}{route\+Cipher\+::encrypt()}}.
+

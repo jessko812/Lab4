@@ -1,0 +1,693 @@
+\hypertarget{classmodAlphaCipher}{}\doxysection{Класс mod\+Alpha\+Cipher}
+\label{classmodAlphaCipher}\index{modAlphaCipher@{modAlphaCipher}}
+
+
+Класс для шифрования модифицированным алфавитным шифром  
+
+
+
+
+{\ttfamily \#include $<$mod\+Alpha\+Cipher/mod\+Alpha\+Cipher.\+h$>$}
+
+\doxysubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{mod\+Alpha\+Cipher}} ()=delete
+\begin{DoxyCompactList}\small\item\em Удаленный конструктор по умолчанию \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmodAlphaCipher_a314fca132f4e74faca280b7c1fad7cb5}{mod\+Alpha\+Cipher}} (const std\+::wstring \&skey)
+\begin{DoxyCompactList}\small\item\em Конструктор класса \mbox{\hyperlink{classmodAlphaCipher}{mod\+Alpha\+Cipher}}. \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}} (const std\+::wstring \&open\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Шифрует открытый текст \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}} (const std\+::wstring \&cipher\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Дешифрует шифротекст \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a0c3a915e040e55961db218625aee260f}{remove\+Non\+Alpha\+Public}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Публичный метод для удаления не-\/алфавитных символов \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Преобразует строку в вектор индексов \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_ac86303da1bf6467d3afd928a0e781f97}{convert}} (const std\+::vector$<$ int $>$ \&v)
+\begin{DoxyCompactList}\small\item\em Преобразует вектор индексов в строку \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a0bbfcfd957c0e323b3812165d37cc86d}{to\+Upper\+Case}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Приводит строку к верхнему регистру \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}{get\+Valid\+Key}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет корректность ключа \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}{get\+Valid\+Open\+Text}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет корректность открытого текста \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}{get\+Valid\+Cipher\+Text}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет корректность шифротекста \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_a7324a82584666a6d56c15202b8ef12b8}{remove\+Non\+Alpha}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Удаляет не-\/алфавитные символы из строки \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+std\+::wstring \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{num\+Alpha}} = L\char`\"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\char`\"{}
+\begin{DoxyCompactList}\small\item\em Русский алфавит \end{DoxyCompactList}\item 
+std\+::map$<$ wchar\+\_\+t, int $>$ \mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alpha\+Num}}
+\begin{DoxyCompactList}\small\item\em Отображение буква-\/\texorpdfstring{$>$}{>}индекс \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}
+\begin{DoxyCompactList}\small\item\em Ключ в числовом формате \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для шифрования модифицированным алфавитным шифром 
+
+Реализует шифр на основе алфавита русского языка. Использует шифрование методом сложения по модулю длины алфавита. 
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8h_source}{mod\+Alpha\+Cipher.\+h}} строка \mbox{\hyperlink{modAlphaCipher_8h_source_l00030}{30}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\mbox{\Hypertarget{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}\label{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}} 
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{modAlphaCipher()}{modAlphaCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily mod\+Alpha\+Cipher\+::mod\+Alpha\+Cipher (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Удаленный конструктор по умолчанию 
+
+\mbox{\Hypertarget{classmodAlphaCipher_a314fca132f4e74faca280b7c1fad7cb5}\label{classmodAlphaCipher_a314fca132f4e74faca280b7c1fad7cb5}} 
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{modAlphaCipher()}{modAlphaCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily mod\+Alpha\+Cipher\+::mod\+Alpha\+Cipher (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{skey }\end{DoxyParamCaption})}
+
+
+
+Конструктор класса \mbox{\hyperlink{classmodAlphaCipher}{mod\+Alpha\+Cipher}}. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em skey} & Ключ шифрования (строка) \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em skey} & Ключ шифрования \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ некорректен \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00011}{11}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00012 \{}
+\DoxyCodeLine{00013     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{unsigned} i = 0; i < \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size(); i++) \{}
+\DoxyCodeLine{00014         \mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}[\mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}[i]] = i;}
+\DoxyCodeLine{00015     \}}
+\DoxyCodeLine{00016     \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}} = \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(\mbox{\hyperlink{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}{getValidKey}}(skey));}
+\DoxyCodeLine{00017 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{modAlphaCipher_8h_source_l00034}{alpha\+Num}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00064}{convert()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00133}{get\+Valid\+Key()}}, \mbox{\hyperlink{modAlphaCipher_8h_source_l00035}{key}} и \mbox{\hyperlink{modAlphaCipher_8h_source_l00033}{num\+Alpha}}.
+
+
+
+\doxysubsection{Методы}
+\mbox{\Hypertarget{classmodAlphaCipher_ac86303da1bf6467d3afd928a0e781f97}\label{classmodAlphaCipher_ac86303da1bf6467d3afd928a0e781f97}} 
+\index{modAlphaCipher@{modAlphaCipher}!convert@{convert}}
+\index{convert@{convert}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{convert()}{convert()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::convert (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ int $>$ \&}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Преобразует вектор индексов в строку 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em v} & Вектор индексов \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка символов 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00078}{78}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00079 \{}
+\DoxyCodeLine{00080     std::wstring result;}
+\DoxyCodeLine{00081     \textcolor{keywordflow}{for}(\textcolor{keyword}{auto} i : v) \{}
+\DoxyCodeLine{00082         result.push\_back(\mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}[i]);}
+\DoxyCodeLine{00083     \}}
+\DoxyCodeLine{00084     \textcolor{keywordflow}{return} result;}
+\DoxyCodeLine{00085 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{modAlphaCipher_8h_source_l00033}{num\+Alpha}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}\label{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}} 
+\index{modAlphaCipher@{modAlphaCipher}!convert@{convert}}
+\index{convert@{convert}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{convert()}{convert()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily std\+::vector$<$ int $>$ mod\+Alpha\+Cipher\+::convert (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Преобразует строку в вектор индексов 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Входная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор индексов символов 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00064}{64}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00065 \{}
+\DoxyCodeLine{00066     std::vector<int> result;}
+\DoxyCodeLine{00067     \textcolor{keywordflow}{for}(\textcolor{keyword}{auto} c : s) \{}
+\DoxyCodeLine{00068         result.push\_back(\mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}[c]);}
+\DoxyCodeLine{00069     \}}
+\DoxyCodeLine{00070     \textcolor{keywordflow}{return} result;}
+\DoxyCodeLine{00071 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{modAlphaCipher_8h_source_l00034}{alpha\+Num}}.
+
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00050}{decrypt()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00028}{encrypt()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00011}{mod\+Alpha\+Cipher()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}\label{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}} 
+\index{modAlphaCipher@{modAlphaCipher}!decrypt@{decrypt}}
+\index{decrypt@{decrypt}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{decrypt()}{decrypt()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::decrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{cipher\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Дешифрует шифротекст 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em cipher\+\_\+text} & Шифротекст для дешифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em cipher\+\_\+text} & Шифротекст для дешифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованный текст
+\end{DoxyReturn}
+
+\begin{DoxyEnumerate}
+\item Шифротекст преобразуется в вектор индексов
+\item Из каждого индекса вычитается ключ (добавляется размер алфавита)
+\item Результат берется по модулю 33 
+\end{DoxyEnumerate}
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00050}{50}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00051 \{}
+\DoxyCodeLine{00052     std::vector<int> work = \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(\mbox{\hyperlink{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}{getValidCipherText}}(cipher\_text));}
+\DoxyCodeLine{00053     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{unsigned} i = 0; i < work.size(); i++) \{}
+\DoxyCodeLine{00054         work[i] = (work[i] + \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size() -\/ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}[i \% \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}.size()]) \% \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size();}
+\DoxyCodeLine{00055     \}}
+\DoxyCodeLine{00056     \textcolor{keywordflow}{return} \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(work);}
+\DoxyCodeLine{00057 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00064}{convert()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00186}{get\+Valid\+Cipher\+Text()}}, \mbox{\hyperlink{modAlphaCipher_8h_source_l00035}{key}} и \mbox{\hyperlink{modAlphaCipher_8h_source_l00033}{num\+Alpha}}.
+
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher__test_8cpp_source_l00032}{no\+\_\+throw\+\_\+decrypt()}} и \mbox{\hyperlink{modAlphaCipher__test_8cpp_source_l00199}{SUITE()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}\label{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}} 
+\index{modAlphaCipher@{modAlphaCipher}!encrypt@{encrypt}}
+\index{encrypt@{encrypt}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{encrypt()}{encrypt()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::encrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{open\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Шифрует открытый текст 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em open\+\_\+text} & Открытый текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em open\+\_\+text} & Открытый текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованный текст
+\end{DoxyReturn}
+
+\begin{DoxyEnumerate}
+\item Текст преобразуется в вектор индексов
+\item Каждый индекс складывается с соответствующим ключом по модулю 33
+\item Результат преобразуется обратно в строку 
+\end{DoxyEnumerate}
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00028}{28}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00029 \{}
+\DoxyCodeLine{00030     std::vector<int> work;}
+\DoxyCodeLine{00031     std::wstring upperText = \mbox{\hyperlink{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}{getValidOpenText}}(open\_text);}
+\DoxyCodeLine{00032     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} c : upperText) \{}
+\DoxyCodeLine{00033         work.push\_back(\mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}[c]);}
+\DoxyCodeLine{00034     \}}
+\DoxyCodeLine{00035     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{unsigned} i = 0; i < work.size(); i++) \{}
+\DoxyCodeLine{00036         work[i] = (work[i] + \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}[i \% \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}.size()]) \% \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size();}
+\DoxyCodeLine{00037     \}}
+\DoxyCodeLine{00038     \textcolor{keywordflow}{return} \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(work);}
+\DoxyCodeLine{00039 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{modAlphaCipher_8h_source_l00034}{alpha\+Num}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00064}{convert()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00169}{get\+Valid\+Open\+Text()}}, \mbox{\hyperlink{modAlphaCipher_8h_source_l00035}{key}} и \mbox{\hyperlink{modAlphaCipher_8h_source_l00033}{num\+Alpha}}.
+
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher__test_8cpp_source_l00023}{no\+\_\+throw\+\_\+encrypt()}} и \mbox{\hyperlink{modAlphaCipher__test_8cpp_source_l00058}{SUITE()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}\label{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}} 
+\index{modAlphaCipher@{modAlphaCipher}!getValidCipherText@{getValidCipherText}}
+\index{getValidCipherText@{getValidCipherText}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{getValidCipherText()}{getValidCipherText()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::get\+Valid\+Cipher\+Text (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет корректность шифротекста 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Шифротекст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный шифротекст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Шифротекст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный шифротекст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст пуст или содержит недопустимые символы \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00186}{186}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00187 \{}
+\DoxyCodeLine{00188     \textcolor{keywordflow}{if} (s.empty()) \{}
+\DoxyCodeLine{00189         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty cipher text"{}});}
+\DoxyCodeLine{00190     \}}
+\DoxyCodeLine{00191     }
+\DoxyCodeLine{00192     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} c : s) \{}
+\DoxyCodeLine{00193         \textcolor{keywordflow}{if} (!std::iswalpha(c) || !std::iswupper(c)) \{}
+\DoxyCodeLine{00194             \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Invalid cipher text: must contain only uppercase letters"{}});}
+\DoxyCodeLine{00195         \}}
+\DoxyCodeLine{00196     \}}
+\DoxyCodeLine{00197     }
+\DoxyCodeLine{00198     \textcolor{keywordflow}{return} s;}
+\DoxyCodeLine{00199 \}}
+
+\end{DoxyCode}
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00050}{decrypt()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}\label{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}} 
+\index{modAlphaCipher@{modAlphaCipher}!getValidKey@{getValidKey}}
+\index{getValidKey@{getValidKey}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{getValidKey()}{getValidKey()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::get\+Valid\+Key (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет корректность ключа 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Ключ для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный ключ 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Ключ для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный ключ 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если ключ пуст, содержит не-\/алфавитные символы или слабый \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00133}{133}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00134 \{}
+\DoxyCodeLine{00135     \textcolor{keywordflow}{if} (s.empty()) \{}
+\DoxyCodeLine{00136         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty key"{}});}
+\DoxyCodeLine{00137     \}}
+\DoxyCodeLine{00138     }
+\DoxyCodeLine{00139     std::wstring tmp(s);}
+\DoxyCodeLine{00140     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto}\& c : tmp) \{}
+\DoxyCodeLine{00141         \textcolor{keywordflow}{if} (!std::iswalpha(c)) \{}
+\DoxyCodeLine{00142             \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Invalid key: contains non-\/alphabetic characters"{}});}
+\DoxyCodeLine{00143         \}}
+\DoxyCodeLine{00144         \textcolor{keywordflow}{if} (std::iswlower(c)) \{}
+\DoxyCodeLine{00145             c = std::towupper(c);}
+\DoxyCodeLine{00146         \}}
+\DoxyCodeLine{00147     \}}
+\DoxyCodeLine{00148     }
+\DoxyCodeLine{00149     \textcolor{keywordtype}{bool} allSame = \textcolor{keyword}{true};}
+\DoxyCodeLine{00150     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 1; i < tmp.size(); i++) \{}
+\DoxyCodeLine{00151         \textcolor{keywordflow}{if} (tmp[i] != tmp[0]) \{}
+\DoxyCodeLine{00152             allSame = \textcolor{keyword}{false};}
+\DoxyCodeLine{00153             \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00154         \}}
+\DoxyCodeLine{00155     \}}
+\DoxyCodeLine{00156     \textcolor{keywordflow}{if} (allSame) \{}
+\DoxyCodeLine{00157         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Weak key: all characters are the same"{}});}
+\DoxyCodeLine{00158     \}}
+\DoxyCodeLine{00159     }
+\DoxyCodeLine{00160     \textcolor{keywordflow}{return} tmp;}
+\DoxyCodeLine{00161 \}}
+
+\end{DoxyCode}
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00011}{mod\+Alpha\+Cipher()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}\label{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}} 
+\index{modAlphaCipher@{modAlphaCipher}!getValidOpenText@{getValidOpenText}}
+\index{getValidOpenText@{getValidOpenText}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{getValidOpenText()}{getValidOpenText()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::get\+Valid\+Open\+Text (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет корректность открытого текста 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Открытый текст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст некорректен\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Открытый текст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \mbox{\hyperlink{classcipher__error}{cipher\+\_\+error}}} & Если текст пуст после очистки \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00169}{169}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00170 \{}
+\DoxyCodeLine{00171     std::wstring tmp = \mbox{\hyperlink{classmodAlphaCipher_a7324a82584666a6d56c15202b8ef12b8}{removeNonAlpha}}(s);}
+\DoxyCodeLine{00172     }
+\DoxyCodeLine{00173     \textcolor{keywordflow}{if} (tmp.empty()) \{}
+\DoxyCodeLine{00174         \textcolor{keywordflow}{throw} \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty open text"{}});}
+\DoxyCodeLine{00175     \}}
+\DoxyCodeLine{00176     }
+\DoxyCodeLine{00177     \textcolor{keywordflow}{return} \mbox{\hyperlink{classmodAlphaCipher_a0bbfcfd957c0e323b3812165d37cc86d}{toUpperCase}}(tmp);}
+\DoxyCodeLine{00178 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00106}{remove\+Non\+Alpha()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00092}{to\+Upper\+Case()}}.
+
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00028}{encrypt()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a7324a82584666a6d56c15202b8ef12b8}\label{classmodAlphaCipher_a7324a82584666a6d56c15202b8ef12b8}} 
+\index{modAlphaCipher@{modAlphaCipher}!removeNonAlpha@{removeNonAlpha}}
+\index{removeNonAlpha@{removeNonAlpha}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{removeNonAlpha()}{removeNonAlpha()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::remove\+Non\+Alpha (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Удаляет не-\/алфавитные символы из строки 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Входная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Очищенная строка 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00106}{106}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00107 \{}
+\DoxyCodeLine{00108     std::wstring result;}
+\DoxyCodeLine{00109     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} c : s) \{}
+\DoxyCodeLine{00110         \textcolor{keywordflow}{if} (std::iswalpha(c)) \{}
+\DoxyCodeLine{00111             result.push\_back(c);}
+\DoxyCodeLine{00112         \}}
+\DoxyCodeLine{00113     \}}
+\DoxyCodeLine{00114     \textcolor{keywordflow}{return} result;}
+\DoxyCodeLine{00115 \}}
+
+\end{DoxyCode}
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00169}{get\+Valid\+Open\+Text()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00122}{remove\+Non\+Alpha\+Public()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a0c3a915e040e55961db218625aee260f}\label{classmodAlphaCipher_a0c3a915e040e55961db218625aee260f}} 
+\index{modAlphaCipher@{modAlphaCipher}!removeNonAlphaPublic@{removeNonAlphaPublic}}
+\index{removeNonAlphaPublic@{removeNonAlphaPublic}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{removeNonAlphaPublic()}{removeNonAlphaPublic()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::remove\+Non\+Alpha\+Public (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})}
+
+
+
+Публичный метод для удаления не-\/алфавитных символов 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Входная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Очищенная строка в верхнем регистре 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00122}{122}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00123 \{}
+\DoxyCodeLine{00124     \textcolor{keywordflow}{return} \mbox{\hyperlink{classmodAlphaCipher_a0bbfcfd957c0e323b3812165d37cc86d}{toUpperCase}}(\mbox{\hyperlink{classmodAlphaCipher_a7324a82584666a6d56c15202b8ef12b8}{removeNonAlpha}}(s));}
+\DoxyCodeLine{00125 \}}
+
+\end{DoxyCode}
+
+
+Перекрестные ссылки \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00106}{remove\+Non\+Alpha()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00092}{to\+Upper\+Case()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_a0bbfcfd957c0e323b3812165d37cc86d}\label{classmodAlphaCipher_a0bbfcfd957c0e323b3812165d37cc86d}} 
+\index{modAlphaCipher@{modAlphaCipher}!toUpperCase@{toUpperCase}}
+\index{toUpperCase@{toUpperCase}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{toUpperCase()}{toUpperCase()}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::to\+Upper\+Case (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Приводит строку к верхнему регистру 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Входная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка в верхнем регистре 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8cpp_source}{mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00092}{92}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00093 \{}
+\DoxyCodeLine{00094     std::wstring result = s;}
+\DoxyCodeLine{00095     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto}\& c : result) \{}
+\DoxyCodeLine{00096         c = std::towupper(c);}
+\DoxyCodeLine{00097     \}}
+\DoxyCodeLine{00098     \textcolor{keywordflow}{return} result;}
+\DoxyCodeLine{00099 \}}
+
+\end{DoxyCode}
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00169}{get\+Valid\+Open\+Text()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00122}{remove\+Non\+Alpha\+Public()}}.
+
+
+
+\doxysubsection{Данные класса}
+\mbox{\Hypertarget{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}\label{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}} 
+\index{modAlphaCipher@{modAlphaCipher}!alphaNum@{alphaNum}}
+\index{alphaNum@{alphaNum}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{alphaNum}{alphaNum}}
+{\footnotesize\ttfamily std\+::map$<$wchar\+\_\+t, int$>$ mod\+Alpha\+Cipher\+::alpha\+Num\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Отображение буква-\/\texorpdfstring{$>$}{>}индекс 
+
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8h_source}{mod\+Alpha\+Cipher.\+h}} строка \mbox{\hyperlink{modAlphaCipher_8h_source_l00034}{34}}
+
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00064}{convert()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00028}{encrypt()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00011}{mod\+Alpha\+Cipher()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}\label{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}} 
+\index{modAlphaCipher@{modAlphaCipher}!key@{key}}
+\index{key@{key}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{key}{key}}
+{\footnotesize\ttfamily std\+::vector$<$int$>$ mod\+Alpha\+Cipher\+::key\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Ключ в числовом формате 
+
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8h_source}{mod\+Alpha\+Cipher.\+h}} строка \mbox{\hyperlink{modAlphaCipher_8h_source_l00035}{35}}
+
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00050}{decrypt()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00028}{encrypt()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00011}{mod\+Alpha\+Cipher()}}.
+
+\mbox{\Hypertarget{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}\label{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}} 
+\index{modAlphaCipher@{modAlphaCipher}!numAlpha@{numAlpha}}
+\index{numAlpha@{numAlpha}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{numAlpha}{numAlpha}}
+{\footnotesize\ttfamily std\+::wstring mod\+Alpha\+Cipher\+::num\+Alpha = L\char`\"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Русский алфавит 
+
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher_8h_source}{mod\+Alpha\+Cipher.\+h}} строка \mbox{\hyperlink{modAlphaCipher_8h_source_l00033}{33}}
+
+
+
+Используется в \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00078}{convert()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00050}{decrypt()}}, \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00028}{encrypt()}} и \mbox{\hyperlink{modAlphaCipher_8cpp_source_l00011}{mod\+Alpha\+Cipher()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{modAlphaCipher_8h}{mod\+Alpha\+Cipher.\+h}}\item 
+\mbox{\hyperlink{modAlphaCipher_8cpp}{mod\+Alpha\+Cipher.\+cpp}}\end{DoxyCompactItemize}

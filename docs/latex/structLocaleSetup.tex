@@ -1,0 +1,47 @@
+\hypertarget{structLocaleSetup}{}\doxysection{Структура Locale\+Setup}
+\label{structLocaleSetup}\index{LocaleSetup@{LocaleSetup}}
+\doxysubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structLocaleSetup_a5c7fc0f7355e6af0680aced2b65aab93}{Locale\+Setup}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher__test_8cpp_source}{mod\+Alpha\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher__test_8cpp_source_l00042}{42}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\mbox{\Hypertarget{structLocaleSetup_a5c7fc0f7355e6af0680aced2b65aab93}\label{structLocaleSetup_a5c7fc0f7355e6af0680aced2b65aab93}} 
+\index{LocaleSetup@{LocaleSetup}!LocaleSetup@{LocaleSetup}}
+\index{LocaleSetup@{LocaleSetup}!LocaleSetup@{LocaleSetup}}
+\doxysubsubsection{\texorpdfstring{LocaleSetup()}{LocaleSetup()}}
+{\footnotesize\ttfamily Locale\+Setup\+::\+Locale\+Setup (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+См. определение в файле \mbox{\hyperlink{modAlphaCipher__test_8cpp_source}{mod\+Alpha\+Cipher\+\_\+test.\+cpp}} строка \mbox{\hyperlink{modAlphaCipher__test_8cpp_source_l00043}{43}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00043                   \{}
+\DoxyCodeLine{00044         \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{00045             std::locale::global(std::locale(\textcolor{stringliteral}{"{}ru\_RU.UTF-\/8"{}}));}
+\DoxyCodeLine{00046         \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{00047             \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{00048                 std::locale::global(std::locale(\textcolor{stringliteral}{"{}"{}}));}
+\DoxyCodeLine{00049             \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{00050                 std::locale::global(std::locale(\textcolor{stringliteral}{"{}C"{}}));}
+\DoxyCodeLine{00051             \}}
+\DoxyCodeLine{00052         \}}
+\DoxyCodeLine{00053     \}}
+
+\end{DoxyCode}
+
+
+Объявления и описания членов структуры находятся в файле\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{modAlphaCipher__test_8cpp}{mod\+Alpha\+Cipher\+\_\+test.\+cpp}}\end{DoxyCompactItemize}

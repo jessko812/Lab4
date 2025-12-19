@@ -1,0 +1,439 @@
+\hypertarget{modAlphaCipher__test_8cpp_source}{}\doxysection{mod\+Alpha\+Cipher\+\_\+test.\+cpp}
+\label{modAlphaCipher__test_8cpp_source}\index{modAlphaCipher\_test.cpp@{modAlphaCipher\_test.cpp}}
+\mbox{\hyperlink{modAlphaCipher__test_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00001}00001 \textcolor{comment}{// modAlphaCipher\_test.cpp -\/ Тестовые модули для UnitTest++}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00002}00002 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{modAlphaCipher_8h}{modAlphaCipher.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00003}00003 \textcolor{preprocessor}{\#include <UnitTest++/UnitTest++.h>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00004}00004 \textcolor{preprocessor}{\#include <iostream>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00005}00005 \textcolor{preprocessor}{\#include <locale>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00006}00006 \textcolor{preprocessor}{\#include <codecvt>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00007}00007 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00009}00009 \textcolor{comment}{// Вспомогательные функции}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00010}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a1fb7d44c1251b937b7442f74540e1450}{00010}} std::wstring \mbox{\hyperlink{modAlphaCipher__test_8cpp_a1fb7d44c1251b937b7442f74540e1450}{s2ws}}(\textcolor{keyword}{const} std::string\& str) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00011}00011     \textcolor{keywordflow}{if} (str.empty()) \textcolor{keywordflow}{return} L\textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00012}00012     std::wstring\_convert<std::codecvt\_utf8<wchar\_t>> converter;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00013}00013     \textcolor{keywordflow}{return} converter.from\_bytes(str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00014}00014 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00015}00015 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00016}\mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{00016}} std::string \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(\textcolor{keyword}{const} std::wstring\& wstr) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00017}00017     \textcolor{keywordflow}{if} (wstr.empty()) \textcolor{keywordflow}{return} \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00018}00018     std::wstring\_convert<std::codecvt\_utf8<wchar\_t>> converter;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00019}00019     \textcolor{keywordflow}{return} converter.to\_bytes(wstr);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00020}00020 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00021}00021 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00022}00022 \textcolor{comment}{// Функции для проверки отсутствия исключений}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00023}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a7d127f1f354e923f977f2467e1ccb8a8}{00023}} \textcolor{keywordtype}{bool} \mbox{\hyperlink{modAlphaCipher__test_8cpp_a7d127f1f354e923f977f2467e1ccb8a8}{no\_throw\_encrypt}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\& cipher, \textcolor{keyword}{const} std::wstring\& text) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00024}00024     \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00025}00025         cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00026}00026         \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00027}00027     \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00028}00028         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00029}00029     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00030}00030 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00031}00031 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00032}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a466ca603ee68514357a410f30b8ce95d}{00032}} \textcolor{keywordtype}{bool} \mbox{\hyperlink{modAlphaCipher__test_8cpp_a466ca603ee68514357a410f30b8ce95d}{no\_throw\_decrypt}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\& cipher, \textcolor{keyword}{const} std::wstring\& text) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00033}00033     \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00034}00034         cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00035}00035         \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00036}00036     \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00037}00037         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00038}00038     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00039}00039 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00040}00040 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00041}00041 \textcolor{comment}{// Глобальная установка локали}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00042}\mbox{\hyperlink{structLocaleSetup}{00042}} \textcolor{keyword}{struct }\mbox{\hyperlink{structLocaleSetup}{LocaleSetup}} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00043}\mbox{\hyperlink{structLocaleSetup_a5c7fc0f7355e6af0680aced2b65aab93}{00043}}     \mbox{\hyperlink{structLocaleSetup_a5c7fc0f7355e6af0680aced2b65aab93}{LocaleSetup}}() \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00044}00044         \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00045}00045             std::locale::global(std::locale(\textcolor{stringliteral}{"{}ru\_RU.UTF-\/8"{}}));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00046}00046         \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00047}00047             \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00048}00048                 std::locale::global(std::locale(\textcolor{stringliteral}{"{}"{}}));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00049}00049             \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00050}00050                 std::locale::global(std::locale(\textcolor{stringliteral}{"{}C"{}}));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00051}00051             \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00052}00052         \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00053}00053     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00054}00054 \};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00055}00055 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00056}\mbox{\hyperlink{modAlphaCipher__test_8cpp_ac43762516c0a2bec03fef11987c02e48}{00056}} \mbox{\hyperlink{structLocaleSetup}{LocaleSetup}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ac43762516c0a2bec03fef11987c02e48}{global\_locale}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00057}00057 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00058}\mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{00058}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(ConstructorTests)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00059}00059 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00060}00060     TEST(ValidRussianKey) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00061}00061         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00062}00062         std::wstring result = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}ПРИВЕТ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00063}00063         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00064}00064     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00065}00065     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00066}00066     TEST(LongRussianKey) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00067}00067         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ОЧЕНЬДЛИННЫЙКЛЮЧСБОЛЬШИМКОЛИЧЕСТВОМСИМВОЛОВ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00068}00068         std::wstring result = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}ТЕКСТ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00069}00069         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00070}00070     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00071}00071     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00072}00072     TEST(LowercaseRussianKey) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00073}00073         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ключ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00074}00074         std::wstring result = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}ПРИВЕТ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00075}00075         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00076}00076     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00077}00077     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00078}00078     TEST(DigitsInKey) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00079}00079         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮЧ1"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00080}00080     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00081}00081     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00082}00082     TEST(PunctuationInKey) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00083}00083         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮ,Ч"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00084}00084     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00085}00085     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00086}00086     TEST(WhitespaceInKey) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00087}00087         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮ Ч"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00088}00088     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00089}00089     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00090}00090     TEST(EmptyKey) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00091}00091         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00092}00092     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00093}00093     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00094}00094     TEST(WeakKeySameLetters) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00095}00095         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ААА"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00096}00096     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00097}00097 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00098}00098 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00099}00099 \textcolor{comment}{// Фикстура с русским ключом}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00100}\mbox{\hyperlink{structRussianKeyFixture}{00100}} \textcolor{keyword}{struct }\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00101}\mbox{\hyperlink{structRussianKeyFixture_a284e86432bf3b1c4d1f2f639d32bb80d}{00101}}     \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}* \mbox{\hyperlink{structRussianKeyFixture_a284e86432bf3b1c4d1f2f639d32bb80d}{p}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00102}00102     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00103}\mbox{\hyperlink{structRussianKeyFixture_a34e8cf77a7fa1ae987e8b8dfd1108a72}{00103}}     \mbox{\hyperlink{structRussianKeyFixture_a34e8cf77a7fa1ae987e8b8dfd1108a72}{RussianKeyFixture}}() \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00104}00104         \mbox{\hyperlink{structRussianKeyFixture_a284e86432bf3b1c4d1f2f639d32bb80d}{p}} = \textcolor{keyword}{new} \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}ПАРОЛЬ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00105}00105     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00106}00106     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00107}\mbox{\hyperlink{structRussianKeyFixture_ad1f093b267d53318d4b01603270c44d9}{00107}}     \mbox{\hyperlink{structRussianKeyFixture_ad1f093b267d53318d4b01603270c44d9}{\string~RussianKeyFixture}}() \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00108}00108         \textcolor{keyword}{delete} \mbox{\hyperlink{structRussianKeyFixture_a284e86432bf3b1c4d1f2f639d32bb80d}{p}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00109}00109     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00110}00110 \};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00111}00111 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00112}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a191f7b45d5348e5e44445b618db5b509}{00112}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(EncryptTestsRussian)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00113}00113 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00114}00114     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, RussianUpperCase) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00115}00115         std::wstring result = p-\/>encrypt(L\textcolor{stringliteral}{"{}ПРИВЕТМИР"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00116}00116         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00117}00117     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00118}00118     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00119}00119     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, RussianLowerCase) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00120}00120         std::wstring result = p-\/>encrypt(L\textcolor{stringliteral}{"{}примертекста"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00121}00121         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00122}00122     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00123}00123     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00124}00124     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, RussianMixedCase) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00125}00125         std::wstring result = p-\/>encrypt(L\textcolor{stringliteral}{"{}ПрИмЕрТеКсТа"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00126}00126         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00127}00127     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00128}00128     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00129}00129     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, RussianWithSpaces) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00130}00130         std::wstring result = p-\/>encrypt(L\textcolor{stringliteral}{"{}Пример, текста!"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00131}00131         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00132}00132     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00133}00133     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00134}00134     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, EmptyText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00135}00135         CHECK\_THROW(p-\/>encrypt(L\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00136}00136     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00137}00137     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00138}00138     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, TextWithoutLetters) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00139}00139         CHECK\_THROW(p-\/>encrypt(L\textcolor{stringliteral}{"{}123456"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00140}00140     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00141}00141     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00142}00142     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, TextWithNumbersAndLetters) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00143}00143         std::wstring result = p-\/>encrypt(L\textcolor{stringliteral}{"{}текст123содержащий"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00144}00144         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00145}00145     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00146}00146 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00147}00147 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00148}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a2118a34d65b2784bc4ecbbe0d76b9e81}{00148}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(DecryptTestsRussian)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00149}00149 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00150}00150     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, RoundTripRussian) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00151}00151         std::wstring original = L\textcolor{stringliteral}{"{}ПРИВЕТМИР"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00152}00152         std::wstring encrypted = p-\/>encrypt(original);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00153}00153         std::wstring decrypted = p-\/>decrypt(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00154}00154         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00155}00155         std::string orig\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(original);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00156}00156         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00157}00157         CHECK\_EQUAL(orig\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00158}00158     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00159}00159     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00160}00160     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, RoundTripWithSpaces) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00161}00161         std::wstring original = L\textcolor{stringliteral}{"{}Пример, текста! Как дела?"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00162}00162         std::wstring encrypted = p-\/>encrypt(original);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00163}00163         std::wstring decrypted = p-\/>decrypt(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00164}00164         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00165}00165         \textcolor{comment}{// Удаляем не-\/буквы из оригинала для сравнения}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00166}00166         std::wstring original\_clean;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00167}00167         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{wchar\_t} c : original) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00168}00168             \textcolor{keywordflow}{if} (std::iswalpha(c)) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00169}00169                 original\_clean += std::towupper(c);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00170}00170             \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00171}00171         \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00172}00172         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00173}00173         std::string orig\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(original\_clean);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00174}00174         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00175}00175         CHECK\_EQUAL(orig\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00176}00176     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00177}00177     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00178}00178     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, InvalidCipherTextLowerCase) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00179}00179         CHECK\_THROW(p-\/>decrypt(L\textcolor{stringliteral}{"{}пример"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00180}00180     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00181}00181     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00182}00182     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, InvalidCipherTextWithSpaces) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00183}00183         CHECK\_THROW(p-\/>decrypt(L\textcolor{stringliteral}{"{}ПРИВЕТ МИР"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00184}00184     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00185}00185     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00186}00186     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, InvalidCipherTextWithDigits) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00187}00187         CHECK\_THROW(p-\/>decrypt(L\textcolor{stringliteral}{"{}ПРИВЕТ123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00188}00188     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00189}00189     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00190}00190     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, InvalidCipherTextWithPunctuation) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00191}00191         CHECK\_THROW(p-\/>decrypt(L\textcolor{stringliteral}{"{}ПРИВЕТ,МИР!"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00192}00192     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00193}00193     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00194}00194     TEST\_FIXTURE(\mbox{\hyperlink{structRussianKeyFixture}{RussianKeyFixture}}, EmptyCipherText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00195}00195         CHECK\_THROW(p-\/>decrypt(L\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00196}00196     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00197}00197 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00198}00198 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00199}\mbox{\hyperlink{modAlphaCipher__test_8cpp_aae691ba57d77345cc9ced49f91c06a73}{00199}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(SpecificAlgorithmTests)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00200}00200 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00201}00201     TEST(FullAlphabetRoundTrip) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00202}00202         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ВЖДЛ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00203}00203         std::wstring alphabet = L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00204}00204         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(alphabet);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00205}00205         std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00206}00206         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00207}00207         std::string alphabet\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(alphabet);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00208}00208         std::string decrypted\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00209}00209         CHECK\_EQUAL(alphabet\_str, decrypted\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00210}00210     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00211}00211 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00212}00212 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00213}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a45ade0662e13d98172ba191a9dffb72d}{00213}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(EdgeCaseTests)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00214}00214 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00215}00215     TEST(OneLetterText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00216}00216         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00217}00217         std::wstring result = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}А"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00218}00218         CHECK(!result.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00219}00219         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00220}00220         std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(result);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00221}00221         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00222}00222         std::string expected\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(L\textcolor{stringliteral}{"{}А"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00223}00223         CHECK\_EQUAL(expected\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00224}00224     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00225}00225     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00226}00226     TEST(RepeatedLetters) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00227}00227         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}АБВ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00228}00228         std::wstring original = L\textcolor{stringliteral}{"{}ААААА"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00229}00229         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(original);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00230}00230         std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00231}00231         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00232}00232         std::string orig\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(original);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00233}00233         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00234}00234         CHECK\_EQUAL(orig\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00235}00235     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00236}00236     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00237}00237     TEST(KeySameLengthAsText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00238}00238         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ПАРОЛЬПАРОЛЬ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00239}00239         std::wstring text = L\textcolor{stringliteral}{"{}СООБЩЕНИЕСЕКРЕТНОЕ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00240}00240         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00241}00241         std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00242}00242         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00243}00243         std::string text\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00244}00244         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00245}00245         CHECK\_EQUAL(text\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00246}00246     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00247}00247     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00248}00248     TEST(KeyShorterThanText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00249}00249         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛО"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00250}00250         std::wstring text = L\textcolor{stringliteral}{"{}ДЛИННОЕСООБЩЕНИЕСМНОГОМСИМВОЛОВ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00251}00251         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00252}00252         std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00253}00253         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00254}00254         std::string text\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00255}00255         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00256}00256         CHECK\_EQUAL(text\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00257}00257     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00258}00258     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00259}00259     TEST(KeyLongerThanText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00260}00260         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ОЧЕНЬДЛИННЫЙКЛЮЧКОТОРЫЙДЛИННЕЕТЕКСТА"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00261}00261         std::wstring text = L\textcolor{stringliteral}{"{}КОРОТКИЙ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00262}00262         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00263}00263         std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00264}00264         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00265}00265         std::string text\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00266}00266         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00267}00267         CHECK\_EQUAL(text\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00268}00268     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00269}00269 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00270}00270 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00271}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a916dc4358858ce35b17b7ad67b959d55}{00271}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(PerformanceTests)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00272}00272 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00273}00273     TEST(LargeTextEncryption) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00274}00274         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}СЕКРЕТНЫЙКЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00275}00275         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00276}00276         \textcolor{comment}{// Создаем длинный текст}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00277}00277         std::wstring long\_text;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00278}00278         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < 10; i++) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00279}00279             long\_text += L\textcolor{stringliteral}{"{}ТЕКСТСООБЩЕНИЯДЛЯПРОВЕРКИПРОИЗВОДИТЕЛЬНОСТИШИФРАЦИИ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00280}00280         \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00281}00281         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00282}00282         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(long\_text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00283}00283         CHECK(!encrypted.empty());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00284}00284         CHECK(encrypted.length() == long\_text.length());}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00285}00285     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00286}00286     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00287}00287     TEST(LargeTextRoundTrip) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00288}00288         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ПРОВЕРОЧНЫЙКЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00289}00289         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00290}00290         std::wstring text = L\textcolor{stringliteral}{"{}ПРОВЕРКАКОРРЕКТНОСТИРАБОТЫШИФРАПРИБОЛЬШОМОБЪЕМЕТЕКСТАДЛЯУБЕЖДЕНИЯВОТСУТСТВИИОШИБОКВАЛГОРИТМЕШИФРОВАНИЯИРАСШИФРОВАНИЯПРИРАБОТЕСРАЗНЫМИДЛИНАМИКЛЮЧЕЙИТЕКСТОВ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00291}00291         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00292}00292         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00293}00293         std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00294}00294         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00295}00295         std::string text\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00296}00296         std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00297}00297         CHECK\_EQUAL(text\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00298}00298     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00299}00299 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00300}00300 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00301}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a524f68a6ee6e32f9e35e448cda61d0ab}{00301}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(AlgorithmCorrectnessTests)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00302}00302 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00303}00303     TEST(EncryptDecryptConsistency) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00304}00304         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ТЕКСТОВЫЙКЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00305}00305         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00306}00306         std::wstring texts[] = \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00307}00307             L\textcolor{stringliteral}{"{}ПРИВЕТ"{}},}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00308}00308             L\textcolor{stringliteral}{"{}ВЖДЛАЛФАВИТ"{}},}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00309}00309             L\textcolor{stringliteral}{"{}СООБЩЕНИЕСЕКРЕТНОЕ"{}},}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00310}00310             L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00311}00311         \};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00312}00312         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00313}00313         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& text : texts) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00314}00314             std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00315}00315             std::wstring decrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00316}00316             }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00317}00317             std::string text\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00318}00318             std::string dec\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(decrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00319}00319             CHECK\_EQUAL(text\_str, dec\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00320}00320         \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00321}00321     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00322}00322 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00323}00323 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00324}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a8ad1172062d7bf978cbb217ca631e575}{00324}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(ErrorHandlingTests)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00325}00325 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00326}00326     TEST(InvalidCharactersInOpenText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00327}00327         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00328}00328         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00329}00329         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00330}00330         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}   "{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00331}00331         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}123!@\#"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00332}00332         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00333}00333         \textcolor{keywordtype}{bool} result1 = \mbox{\hyperlink{modAlphaCipher__test_8cpp_a7d127f1f354e923f977f2467e1ccb8a8}{no\_throw\_encrypt}}(cipher, L\textcolor{stringliteral}{"{}текст с цифрами 123"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00334}00334         \textcolor{keywordtype}{bool} result2 = \mbox{\hyperlink{modAlphaCipher__test_8cpp_a7d127f1f354e923f977f2467e1ccb8a8}{no\_throw\_encrypt}}(cipher, L\textcolor{stringliteral}{"{}текст, с пунктуацией!"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00335}00335         CHECK(result1);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00336}00336         CHECK(result2);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00337}00337     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00338}00338     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00339}00339     TEST(InvalidCharactersInCipherText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00340}00340         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00341}00341         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00342}00342         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(L\textcolor{stringliteral}{"{}"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00343}00343         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(L\textcolor{stringliteral}{"{}   "{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00344}00344         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(L\textcolor{stringliteral}{"{}строчныебуквы"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00345}00345         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(L\textcolor{stringliteral}{"{}ПРИ ВЕТ МИ Р"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00346}00346         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(L\textcolor{stringliteral}{"{}ЗАШИФРОВАННЫЙ123"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00347}00347         CHECK\_THROW(cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(L\textcolor{stringliteral}{"{}ШИФР!ПРИВЕТМИРКЛЮЧ"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00348}00348         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00349}00349         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(L\textcolor{stringliteral}{"{}ТЕКСТ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00350}00350         \textcolor{keywordtype}{bool} result = \mbox{\hyperlink{modAlphaCipher__test_8cpp_a466ca603ee68514357a410f30b8ce95d}{no\_throw\_decrypt}}(cipher, encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00351}00351         CHECK(result);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00352}00352     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00353}00353     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00354}00354     TEST(WeakKeyDetection) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00355}00355         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher1(L\textcolor{stringliteral}{"{}ААААА"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00356}00356         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher2(L\textcolor{stringliteral}{"{}ЯЯЯЯЯ"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00357}00357         CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher3(L\textcolor{stringliteral}{"{}БББ"{}}), \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00358}00358         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00359}00359         \textcolor{keywordtype}{bool} result1 = \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00360}00360         \textcolor{keywordtype}{bool} result2 = \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00361}00361         \textcolor{keywordtype}{bool} result3 = \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00362}00362         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00363}00363         \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00364}00364             \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher4(L\textcolor{stringliteral}{"{}АБВ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00365}00365             result1 = \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00366}00366         \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00367}00367             result1 = \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00368}00368         \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00369}00369         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00370}00370         \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00371}00371             \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher5(L\textcolor{stringliteral}{"{}ААБ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00372}00372             result2 = \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00373}00373         \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00374}00374             result2 = \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00375}00375         \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00376}00376         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00377}00377         \textcolor{keywordflow}{try} \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00378}00378             \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher6(L\textcolor{stringliteral}{"{}АБА"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00379}00379             result3 = \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00380}00380         \} \textcolor{keywordflow}{catch} (...) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00381}00381             result3 = \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00382}00382         \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00383}00383         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00384}00384         CHECK(result1);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00385}00385         CHECK(result2);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00386}00386         CHECK(result3);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00387}00387     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00388}00388 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00389}00389 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00390}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a282017560b3c6cd8f5b9c48ee547c5b0}{00390}} \mbox{\hyperlink{modAlphaCipher__test_8cpp_ab07ee7f24e46ebaef7f5610cc3898493}{SUITE}}(AdditionalTests)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00391}00391 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00392}00392     TEST(EncryptionChangesText) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00393}00393         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}ВЖДЛ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00394}00394         std::wstring original = L\textcolor{stringliteral}{"{}ТЕКСТ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00395}00395         std::wstring encrypted = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(original);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00396}00396         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00397}00397         std::string orig\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(original);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00398}00398         std::string enc\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(encrypted);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00399}00399         CHECK(orig\_str != enc\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00400}00400     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00401}00401     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00402}00402     TEST(UpperCaseConversion) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00403}00403         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00404}00404         std::wstring lower = L\textcolor{stringliteral}{"{}пример"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00405}00405         std::wstring upper = L\textcolor{stringliteral}{"{}ПРИМЕР"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00406}00406         std::wstring encrypted\_lower = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(lower);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00407}00407         std::wstring encrypted\_upper = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(upper);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00408}00408         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00409}00409         std::string enc\_lower\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(encrypted\_lower);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00410}00410         std::string enc\_upper\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(encrypted\_upper);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00411}00411         CHECK\_EQUAL(enc\_lower\_str, enc\_upper\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00412}00412     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00413}00413     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00414}00414     TEST(SpacesRemoved) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00415}00415         \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}} cipher(L\textcolor{stringliteral}{"{}КЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00416}00416         std::wstring with\_spaces = L\textcolor{stringliteral}{"{}П Р И В Е Т"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00417}00417         std::wstring without\_spaces = L\textcolor{stringliteral}{"{}ПРИВЕТ"{}};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00418}00418         std::wstring encrypted1 = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(with\_spaces);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00419}00419         std::wstring encrypted2 = cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(without\_spaces);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00420}00420         }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00421}00421         std::string enc1\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(encrypted1);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00422}00422         std::string enc2\_str = \mbox{\hyperlink{modAlphaCipher__test_8cpp_aa259a8a29a2bf0e942b404343a1e72f1}{ws2s}}(encrypted2);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00423}00423         CHECK\_EQUAL(enc1\_str, enc2\_str);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00424}00424     \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00425}00425 \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00426}00426 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00427}\mbox{\hyperlink{modAlphaCipher__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{00427}} \textcolor{keywordtype}{int} \mbox{\hyperlink{modAlphaCipher__test_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}}(\textcolor{keywordtype}{int} argc, \textcolor{keywordtype}{char}** argv) \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00428}00428     std::locale::global(std::locale(\textcolor{stringliteral}{"{}"{}}));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00429}00429     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00430}00430     std::cout << \textcolor{stringliteral}{"{}=== Запуск тестов modAlphaCipher с русским языком ==="{}} << std::endl;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00431}00431     }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00432}00432     \textcolor{keywordflow}{return} UnitTest::RunAllTests();}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher__test_8cpp_source_l00433}00433 \}}
+
+\end{DoxyCode}

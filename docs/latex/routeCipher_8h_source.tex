@@ -1,0 +1,92 @@
+\hypertarget{routeCipher_8h_source}{}\doxysection{route\+Cipher.\+h}
+\label{routeCipher_8h_source}\index{routeCipher.h@{routeCipher.h}}
+\mbox{\hyperlink{routeCipher_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00001}00001 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00002}00002 \textcolor{preprocessor}{\#include <algorithm>}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00003}00003 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00004}00004 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00005}00005 \textcolor{preprocessor}{\#include <stdexcept>}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00006}00006 \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00007}00007 \textcolor{comment}{/**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00008}00008 \textcolor{comment}{ * @brief Исключение, возникающее при ошибках шифрования/дешифрования}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00009}00009 \textcolor{comment}{ * @class cipher\_error}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00010}00010 \textcolor{comment}{ */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00011}00011 \textcolor{keyword}{class }\mbox{\hyperlink{classcipher__error}{cipher\_error}} : \textcolor{keyword}{public} std::invalid\_argument \{}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00012}00012 \textcolor{keyword}{public}:\textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00013}00013 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00014}00014 \textcolor{comment}{     * @brief Конструктор исключения}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00015}00015 \textcolor{comment}{     * @param what\_arg Сообщение об ошибке}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00016}00016 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00017}\mbox{\hyperlink{classcipher__error_aac662e216a84bfeb873303c7b88d029e}{00017}}     \textcolor{keyword}{explicit} \mbox{\hyperlink{classcipher__error_aac662e216a84bfeb873303c7b88d029e}{cipher\_error}}(\textcolor{keyword}{const} std::string\& what\_arg) : }
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00018}00018         std::invalid\_argument(what\_arg) \{\}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00019}00019 \};}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00020}00020 \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00021}00021 \textcolor{comment}{/**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00022}00022 \textcolor{comment}{ * @brief Класс для шифрования методом маршрутной перестановки}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00023}00023 \textcolor{comment}{ * @class routeCipher}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00024}00024 \textcolor{comment}{ * }}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00025}00025 \textcolor{comment}{ * Реализует шифрование методом маршрутной перестановки (Route Cipher).}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00026}00026 \textcolor{comment}{ * Текст записывается в таблицу по строкам, а считывается по столбцам}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00027}00027 \textcolor{comment}{ * в обратном порядке согласно ключу.}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00028}00028 \textcolor{comment}{ */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00029}\mbox{\hyperlink{classrouteCipher}{00029}} \textcolor{keyword}{class }\mbox{\hyperlink{classrouteCipher}{routeCipher}}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00030}00030 \{}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00031}00031 \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00032}\mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{00032}}     \textcolor{keywordtype}{int} \mbox{\hyperlink{classrouteCipher_acd4c083fe69edf7f1a5695698503da24}{key}}; \textcolor{comment}{///< Ключ шифрования (количество столбцов в таблице)}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00033}00033     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00034}00034 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00035}00035 \textcolor{comment}{     * @brief Проверяет корректность ключа}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00036}00036 \textcolor{comment}{     * @param k Ключ для проверки}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00037}00037 \textcolor{comment}{     * @return Строковое представление ключа}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00038}00038 \textcolor{comment}{     * @throw cipher\_error Если ключ некорректен}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00039}00039 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00040}00040     std::string \mbox{\hyperlink{classrouteCipher_a76d2b0ff2d2549764e074aa64a5eac00}{getValidKey}}(\textcolor{keywordtype}{int} k);}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00041}00041     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00042}00042 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00043}00043 \textcolor{comment}{     * @brief Проверяет корректность открытого текста}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00044}00044 \textcolor{comment}{     * @param s Открытый текст для проверки}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00045}00045 \textcolor{comment}{     * @return Валидный открытый текст}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00046}00046 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00047}00047 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00048}00048     std::string \mbox{\hyperlink{classrouteCipher_a5e8d35a1cf21b8c882bcecbdf5fe8d63}{getValidOpenText}}(\textcolor{keyword}{const} std::string\& s);}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00049}00049     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00050}00050 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00051}00051 \textcolor{comment}{     * @brief Проверяет корректность шифротекста}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00052}00052 \textcolor{comment}{     * @param s Шифротекст для проверки}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00053}00053 \textcolor{comment}{     * @return Валидный шифротекст}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00054}00054 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00055}00055 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00056}00056     std::string \mbox{\hyperlink{classrouteCipher_ac84bc97d5484b3ce13910081e34b613b}{getValidCipherText}}(\textcolor{keyword}{const} std::string\& s);}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00057}00057 }
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00058}00058 \textcolor{keyword}{public}:\textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00059}00059 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00060}00060 \textcolor{comment}{     * @brief Удаленный конструктор по умолчанию}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00061}00061 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00062}\mbox{\hyperlink{classrouteCipher_ac0d686aa3a9f9ca950809b79741e7d2b}{00062}}     \mbox{\hyperlink{classrouteCipher_ac0d686aa3a9f9ca950809b79741e7d2b}{routeCipher}}() = \textcolor{keyword}{delete};}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00063}00063     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00064}00064 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00065}00065 \textcolor{comment}{     * @brief Конструктор класса routeCipher}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00066}00066 \textcolor{comment}{     * @param k Ключ шифрования (положительное целое число)}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00067}00067 \textcolor{comment}{     * @throw cipher\_error Если ключ некорректен}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00068}00068 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00069}00069     \mbox{\hyperlink{classrouteCipher_ac0d686aa3a9f9ca950809b79741e7d2b}{routeCipher}}(\textcolor{keywordtype}{int} k);}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00070}00070 \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00071}00071 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00072}00072 \textcolor{comment}{     * @brief Шифрует открытый текст}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00073}00073 \textcolor{comment}{     * @param open\_text Открытый текст для шифрования}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00074}00074 \textcolor{comment}{     * @return Зашифрованный текст}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00075}00075 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00076}00076 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00077}00077     std::string \mbox{\hyperlink{classrouteCipher_a0b52f9b16c9eaafd9c8f8656d0ecb721}{encrypt}}(\textcolor{keyword}{const} std::string\& open\_text);}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00078}00078     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00079}00079 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00080}00080 \textcolor{comment}{     * @brief Дешифрует шифротекст}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00081}00081 \textcolor{comment}{     * @param cipher\_text Шифротекст для дешифрования}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00082}00082 \textcolor{comment}{     * @return Расшифрованный текст}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00083}00083 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00084}00084 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00085}00085     std::string \mbox{\hyperlink{classrouteCipher_a605f271c151bd94a183a1857abc2749b}{decrypt}}(\textcolor{keyword}{const} std::string\& cipher\_text);}
+\DoxyCodeLine{\Hypertarget{routeCipher_8h_source_l00086}00086 \};}
+
+\end{DoxyCode}

@@ -1,0 +1,130 @@
+\hypertarget{modAlphaCipher_8h_source}{}\doxysection{mod\+Alpha\+Cipher.\+h}
+\label{modAlphaCipher_8h_source}\index{modAlphaCipher.h@{modAlphaCipher.h}}
+\mbox{\hyperlink{modAlphaCipher_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00001}00001 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00002}00002 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00003}00003 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00004}00004 \textcolor{preprocessor}{\#include <map>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00005}00005 \textcolor{preprocessor}{\#include <cctype>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00006}00006 \textcolor{preprocessor}{\#include <stdexcept>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00007}00007 \textcolor{preprocessor}{\#include <locale>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00008}00008 \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00009}00009 \textcolor{comment}{/**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00010}00010 \textcolor{comment}{ * @brief Исключение для ошибок шифрования}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00011}00011 \textcolor{comment}{ * @class cipher\_error}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00012}00012 \textcolor{comment}{ */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00013}\mbox{\hyperlink{classcipher__error}{00013}} \textcolor{keyword}{class }\mbox{\hyperlink{classcipher__error}{cipher\_error}} : \textcolor{keyword}{public} std::invalid\_argument \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00014}00014 \textcolor{keyword}{public}:\textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00015}00015 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00016}00016 \textcolor{comment}{     * @brief Конструктор исключения}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00017}00017 \textcolor{comment}{     * @param what\_arg Сообщение об ошибке}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00018}00018 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00019}\mbox{\hyperlink{classcipher__error_aac662e216a84bfeb873303c7b88d029e}{00019}}     \textcolor{keyword}{explicit} \mbox{\hyperlink{classcipher__error_aac662e216a84bfeb873303c7b88d029e}{cipher\_error}}(\textcolor{keyword}{const} std::string\& what\_arg) : }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00020}00020         std::invalid\_argument(what\_arg) \{\}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00021}00021 \};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00022}00022 \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00023}00023 \textcolor{comment}{/**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00024}00024 \textcolor{comment}{ * @brief Класс для шифрования модифицированным алфавитным шифром}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00025}00025 \textcolor{comment}{ * @class modAlphaCipher}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00026}00026 \textcolor{comment}{ * }}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00027}00027 \textcolor{comment}{ * Реализует шифр на основе алфавита русского языка.}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00028}00028 \textcolor{comment}{ * Использует шифрование методом сложения по модулю длины алфавита.}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00029}00029 \textcolor{comment}{ */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00030}\mbox{\hyperlink{classmodAlphaCipher}{00030}} \textcolor{keyword}{class }\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00031}00031 \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00032}00032 \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00033}\mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{00033}}     std::wstring \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}} = L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}}; \textcolor{comment}{///< Русский алфавит}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00034}\mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{00034}}     std::map<wchar\_t, int> \mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}; \textcolor{comment}{///< Отображение буква-\/>индекс}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00035}\mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{00035}}     std::vector<int> \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}; \textcolor{comment}{///< Ключ в числовом формате}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00036}00036     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00037}00037 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00038}00038 \textcolor{comment}{     * @brief Преобразует строку в вектор индексов}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00039}00039 \textcolor{comment}{     * @param s Входная строка}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00040}00040 \textcolor{comment}{     * @return Вектор индексов символов}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00041}00041 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00042}00042     std::vector<int> \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(\textcolor{keyword}{const} std::wstring\& s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00043}00043     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00044}00044 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00045}00045 \textcolor{comment}{     * @brief Преобразует вектор индексов в строку}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00046}00046 \textcolor{comment}{     * @param v Вектор индексов}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00047}00047 \textcolor{comment}{     * @return Строка символов}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00048}00048 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00049}00049     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(\textcolor{keyword}{const} std::vector<int>\& v);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00050}00050     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00051}00051 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00052}00052 \textcolor{comment}{     * @brief Приводит строку к верхнему регистру}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00053}00053 \textcolor{comment}{     * @param s Входная строка}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00054}00054 \textcolor{comment}{     * @return Строка в верхнем регистре}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00055}00055 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00056}00056     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a0bbfcfd957c0e323b3812165d37cc86d}{toUpperCase}}(\textcolor{keyword}{const} std::wstring\& s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00057}00057     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00058}00058 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00059}00059 \textcolor{comment}{     * @brief Проверяет корректность ключа}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00060}00060 \textcolor{comment}{     * @param s Ключ для проверки}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00061}00061 \textcolor{comment}{     * @return Валидный ключ}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00062}00062 \textcolor{comment}{     * @throw cipher\_error Если ключ некорректен}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00063}00063 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00064}00064     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}{getValidKey}}(\textcolor{keyword}{const} std::wstring\& s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00065}00065     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00066}00066 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00067}00067 \textcolor{comment}{     * @brief Проверяет корректность открытого текста}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00068}00068 \textcolor{comment}{     * @param s Открытый текст для проверки}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00069}00069 \textcolor{comment}{     * @return Валидный открытый текст}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00070}00070 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00071}00071 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00072}00072     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}{getValidOpenText}}(\textcolor{keyword}{const} std::wstring\& s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00073}00073     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00074}00074 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00075}00075 \textcolor{comment}{     * @brief Проверяет корректность шифротекста}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00076}00076 \textcolor{comment}{     * @param s Шифротекст для проверки}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00077}00077 \textcolor{comment}{     * @return Валидный шифротекст}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00078}00078 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00079}00079 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00080}00080     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}{getValidCipherText}}(\textcolor{keyword}{const} std::wstring\& s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00081}00081     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00082}00082 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00083}00083 \textcolor{comment}{     * @brief Удаляет не-\/алфавитные символы из строки}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00084}00084 \textcolor{comment}{     * @param s Входная строка}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00085}00085 \textcolor{comment}{     * @return Очищенная строка}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00086}00086 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00087}00087     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a7324a82584666a6d56c15202b8ef12b8}{removeNonAlpha}}(\textcolor{keyword}{const} std::wstring\& s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00088}00088 }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00089}00089 \textcolor{keyword}{public}:\textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00090}00090 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00091}00091 \textcolor{comment}{     * @brief Удаленный конструктор по умолчанию}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00092}00092 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00093}\mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{00093}}     \mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{modAlphaCipher}}() = \textcolor{keyword}{delete};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00094}00094     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00095}00095 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00096}00096 \textcolor{comment}{     * @brief Конструктор класса modAlphaCipher}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00097}00097 \textcolor{comment}{     * @param skey Ключ шифрования (строка)}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00098}00098 \textcolor{comment}{     * @throw cipher\_error Если ключ некорректен}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00099}00099 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00100}00100     \mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{modAlphaCipher}}(\textcolor{keyword}{const} std::wstring\& skey);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00101}00101     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00102}00102 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00103}00103 \textcolor{comment}{     * @brief Шифрует открытый текст}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00104}00104 \textcolor{comment}{     * @param open\_text Открытый текст для шифрования}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00105}00105 \textcolor{comment}{     * @return Зашифрованный текст}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00106}00106 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00107}00107 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00108}00108     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(\textcolor{keyword}{const} std::wstring\& open\_text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00109}00109     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00110}00110 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00111}00111 \textcolor{comment}{     * @brief Дешифрует шифротекст}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00112}00112 \textcolor{comment}{     * @param cipher\_text Шифротекст для дешифрования}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00113}00113 \textcolor{comment}{     * @return Расшифрованный текст}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00114}00114 \textcolor{comment}{     * @throw cipher\_error Если текст некорректен}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00115}00115 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00116}00116     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(\textcolor{keyword}{const} std::wstring\& cipher\_text);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00117}00117     \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00118}00118 \textcolor{comment}{    /**}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00119}00119 \textcolor{comment}{     * @brief Публичный метод для удаления не-\/алфавитных символов}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00120}00120 \textcolor{comment}{     * @param s Входная строка}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00121}00121 \textcolor{comment}{     * @return Очищенная строка в верхнем регистре}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00122}00122 \textcolor{comment}{     */}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00123}00123     std::wstring \mbox{\hyperlink{classmodAlphaCipher_a0c3a915e040e55961db218625aee260f}{removeNonAlphaPublic}}(\textcolor{keyword}{const} std::wstring\& s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8h_source_l00124}00124 \};}
+
+\end{DoxyCode}

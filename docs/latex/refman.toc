@@ -1,0 +1,106 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\babel@toc {russian}{}\relax 
+\contentsline {chapter}{\numberline {1}Иерархический список классов}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Иерархия классов}{1}{section.1.1}%
+\contentsline {chapter}{\numberline {2}Алфавитный указатель классов}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Классы}{3}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Список файлов}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Файлы}{5}{section.3.1}%
+\contentsline {chapter}{\numberline {4}Классы}{7}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Класс cipher\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}error}{7}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Подробное описание}{8}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Конструктор(ы)}{8}{subsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.1}cipher\_error()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{8}{subsubsection.4.1.2.1}%
+\contentsline {subsubsection}{\numberline {4.1.2.2}cipher\_error()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{8}{subsubsection.4.1.2.2}%
+\contentsline {section}{\numberline {4.2}Структура Key4\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}fixture}{9}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Подробное описание}{9}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Конструктор(ы)}{9}{subsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.2.1}Key4\_fixture()}{10}{subsubsection.4.2.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2.2}$\sim $Key4\_fixture()}{10}{subsubsection.4.2.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Данные класса}{10}{subsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.3.1}p}{10}{subsubsection.4.2.3.1}%
+\contentsline {section}{\numberline {4.3}Структура Locale\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Setup}{10}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Подробное описание}{10}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Конструктор(ы)}{11}{subsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}LocaleSetup()}{11}{subsubsection.4.3.2.1}%
+\contentsline {section}{\numberline {4.4}Класс mod\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Alpha\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher}{11}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Подробное описание}{12}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Конструктор(ы)}{12}{subsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.2.1}modAlphaCipher()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{12}{subsubsection.4.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.4.2.2}modAlphaCipher()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{12}{subsubsection.4.4.2.2}%
+\contentsline {subsection}{\numberline {4.4.3}Методы}{13}{subsection.4.4.3}%
+\contentsline {subsubsection}{\numberline {4.4.3.1}convert()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{13}{subsubsection.4.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.4.3.2}convert()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{13}{subsubsection.4.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.4.3.3}decrypt()}{14}{subsubsection.4.4.3.3}%
+\contentsline {subsubsection}{\numberline {4.4.3.4}encrypt()}{15}{subsubsection.4.4.3.4}%
+\contentsline {subsubsection}{\numberline {4.4.3.5}getValidCipherText()}{16}{subsubsection.4.4.3.5}%
+\contentsline {subsubsection}{\numberline {4.4.3.6}getValidKey()}{17}{subsubsection.4.4.3.6}%
+\contentsline {subsubsection}{\numberline {4.4.3.7}getValidOpenText()}{18}{subsubsection.4.4.3.7}%
+\contentsline {subsubsection}{\numberline {4.4.3.8}removeNonAlpha()}{19}{subsubsection.4.4.3.8}%
+\contentsline {subsubsection}{\numberline {4.4.3.9}removeNonAlphaPublic()}{19}{subsubsection.4.4.3.9}%
+\contentsline {subsubsection}{\numberline {4.4.3.10}toUpperCase()}{20}{subsubsection.4.4.3.10}%
+\contentsline {subsection}{\numberline {4.4.4}Данные класса}{20}{subsection.4.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.4.1}alphaNum}{20}{subsubsection.4.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.4.2}key}{21}{subsubsection.4.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.4.3}numAlpha}{21}{subsubsection.4.4.4.3}%
+\contentsline {section}{\numberline {4.5}Класс route\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher}{21}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Подробное описание}{22}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Конструктор(ы)}{22}{subsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.2.1}routeCipher()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{22}{subsubsection.4.5.2.1}%
+\contentsline {subsubsection}{\numberline {4.5.2.2}routeCipher()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{22}{subsubsection.4.5.2.2}%
+\contentsline {subsection}{\numberline {4.5.3}Методы}{23}{subsection.4.5.3}%
+\contentsline {subsubsection}{\numberline {4.5.3.1}decrypt()}{23}{subsubsection.4.5.3.1}%
+\contentsline {subsubsection}{\numberline {4.5.3.2}encrypt()}{24}{subsubsection.4.5.3.2}%
+\contentsline {subsubsection}{\numberline {4.5.3.3}getValidCipherText()}{26}{subsubsection.4.5.3.3}%
+\contentsline {subsubsection}{\numberline {4.5.3.4}getValidKey()}{27}{subsubsection.4.5.3.4}%
+\contentsline {subsubsection}{\numberline {4.5.3.5}getValidOpenText()}{28}{subsubsection.4.5.3.5}%
+\contentsline {subsection}{\numberline {4.5.4}Данные класса}{29}{subsection.4.5.4}%
+\contentsline {subsubsection}{\numberline {4.5.4.1}key}{29}{subsubsection.4.5.4.1}%
+\contentsline {section}{\numberline {4.6}Структура Russian\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Key\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Fixture}{29}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Подробное описание}{30}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Конструктор(ы)}{30}{subsection.4.6.2}%
+\contentsline {subsubsection}{\numberline {4.6.2.1}RussianKeyFixture()}{30}{subsubsection.4.6.2.1}%
+\contentsline {subsubsection}{\numberline {4.6.2.2}$\sim $RussianKeyFixture()}{30}{subsubsection.4.6.2.2}%
+\contentsline {subsection}{\numberline {4.6.3}Данные класса}{30}{subsection.4.6.3}%
+\contentsline {subsubsection}{\numberline {4.6.3.1}p}{30}{subsubsection.4.6.3.1}%
+\contentsline {chapter}{\numberline {5}Файлы}{31}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Файл mod\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Alpha\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{31}{section.5.1}%
+\contentsline {section}{\numberline {5.2}mod\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Alpha\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{31}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Файл mod\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Alpha\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{34}{section.5.3}%
+\contentsline {section}{\numberline {5.4}mod\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Alpha\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{35}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Файл mod\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Alpha\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}test.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{36}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Функции}{37}{subsection.5.5.1}%
+\contentsline {subsubsection}{\numberline {5.5.1.1}main()}{37}{subsubsection.5.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.5.1.2}no\_throw\_decrypt()}{37}{subsubsection.5.5.1.2}%
+\contentsline {subsubsection}{\numberline {5.5.1.3}no\_throw\_encrypt()}{38}{subsubsection.5.5.1.3}%
+\contentsline {subsubsection}{\numberline {5.5.1.4}s2ws()}{38}{subsubsection.5.5.1.4}%
+\contentsline {subsubsection}{\numberline {5.5.1.5}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [1/9]}}{38}{subsubsection.5.5.1.5}%
+\contentsline {subsubsection}{\numberline {5.5.1.6}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [2/9]}}{39}{subsubsection.5.5.1.6}%
+\contentsline {subsubsection}{\numberline {5.5.1.7}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [3/9]}}{39}{subsubsection.5.5.1.7}%
+\contentsline {subsubsection}{\numberline {5.5.1.8}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [4/9]}}{40}{subsubsection.5.5.1.8}%
+\contentsline {subsubsection}{\numberline {5.5.1.9}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [5/9]}}{41}{subsubsection.5.5.1.9}%
+\contentsline {subsubsection}{\numberline {5.5.1.10}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [6/9]}}{41}{subsubsection.5.5.1.10}%
+\contentsline {subsubsection}{\numberline {5.5.1.11}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [7/9]}}{42}{subsubsection.5.5.1.11}%
+\contentsline {subsubsection}{\numberline {5.5.1.12}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [8/9]}}{43}{subsubsection.5.5.1.12}%
+\contentsline {subsubsection}{\numberline {5.5.1.13}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [9/9]}}{44}{subsubsection.5.5.1.13}%
+\contentsline {subsubsection}{\numberline {5.5.1.14}ws2s()}{44}{subsubsection.5.5.1.14}%
+\contentsline {subsection}{\numberline {5.5.2}Переменные}{44}{subsection.5.5.2}%
+\contentsline {subsubsection}{\numberline {5.5.2.1}global\_locale}{44}{subsubsection.5.5.2.1}%
+\contentsline {section}{\numberline {5.6}mod\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Alpha\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}test.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{45}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Файл route\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{50}{section.5.7}%
+\contentsline {section}{\numberline {5.8}route\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{50}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Файл route\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{53}{section.5.9}%
+\contentsline {section}{\numberline {5.10}route\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{54}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Файл route\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}test.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{55}{section.5.11}%
+\contentsline {subsection}{\numberline {5.11.1}Функции}{55}{subsection.5.11.1}%
+\contentsline {subsubsection}{\numberline {5.11.1.1}main()}{56}{subsubsection.5.11.1.1}%
+\contentsline {subsubsection}{\numberline {5.11.1.2}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [1/8]}}{56}{subsubsection.5.11.1.2}%
+\contentsline {subsubsection}{\numberline {5.11.1.3}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [2/8]}}{56}{subsubsection.5.11.1.3}%
+\contentsline {subsubsection}{\numberline {5.11.1.4}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [3/8]}}{57}{subsubsection.5.11.1.4}%
+\contentsline {subsubsection}{\numberline {5.11.1.5}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [4/8]}}{57}{subsubsection.5.11.1.5}%
+\contentsline {subsubsection}{\numberline {5.11.1.6}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [5/8]}}{58}{subsubsection.5.11.1.6}%
+\contentsline {subsubsection}{\numberline {5.11.1.7}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [6/8]}}{59}{subsubsection.5.11.1.7}%
+\contentsline {subsubsection}{\numberline {5.11.1.8}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [7/8]}}{60}{subsubsection.5.11.1.8}%
+\contentsline {subsubsection}{\numberline {5.11.1.9}SUITE()\hspace {0.1cm}{\footnotesize \ttfamily [8/8]}}{61}{subsubsection.5.11.1.9}%
+\contentsline {section}{\numberline {5.12}route\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Cipher\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}test.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{61}{section.5.12}%
+\contentsline {chapter}{{\cyrillictext \CYRP \cyrr \cyre \cyrd \cyrm \cyre \cyrt \cyrn \cyrery \cyrishrt \ \cyru \cyrk \cyra \cyrz \cyra \cyrt \cyre \cyrl \cyrsftsn }}{67}{section*.32}%
